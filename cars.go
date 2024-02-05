@@ -34,20 +34,30 @@ type Manufacturer struct {
 	Founded			int			`json:"foundingYear"`
 }
 
-type Category		struct {
+type Category struct {
 	ID				int			`json:"id"`
 	Name			string		`json:"name"`
 }
 
 func main() {
 	
+	cars := getListLength()
+	
 	// Change this int for different model
 	id := 1
 	
+	// Channels
 	cman := make(chan Manufacturer)
 	cmod := make(chan Model)
 	ccat := make(chan Category)
 	
+	for i := 1; i < cars+1; i++ {
+		go getModelInfo(i, cmod)	
+		model := <-cmod
+		fmt.Print("Car ", i, ": ", model.Name, "\n")
+	}
+	fmt.Println()
+				  	
 	// Fetch model info
 	go getModelInfo(id, cmod)	
 	model := <-cmod
@@ -68,6 +78,25 @@ func main() {
 	
 }
 
+func getListLength() int {
+		
+	// Read from API
+	response, err := http.Get("http://localhost:3000/api/categories/")
+	Error(err)
+	// Convert *http.Response to []byte
+	responseBytes, err := io.ReadAll(response.Body)
+	// The caller must close the response body when finished with it
+	defer response.Body.Close()
+	Error(err)	
+	// Convert to struct
+	var cat []Category
+	err = json.Unmarshal(responseBytes, &cat)
+	Error(err)
+	
+	fmt.Print("Number of cars in list:\n", len(cat), "\n\n")
+	return len(cat)
+}
+
 func getModelInfo(id int, cmod chan Model) {
 	
     num := strconv.Itoa(id) 
@@ -85,7 +114,7 @@ func getModelInfo(id int, cmod chan Model) {
 	var mod Model
 	err = json.Unmarshal(responseBytes, &mod)
 	Error(err)
-	
+	// Send to channel
 	cmod <- mod
 }
 
@@ -102,11 +131,11 @@ func getManufacturerInfo(id int, cman chan Manufacturer) {
 	// The caller must close the response body when finished with it
 	defer response.Body.Close()
 	Error(err)
-	
+	// Convert to struct
 	var man Manufacturer
 	err = json.Unmarshal(responseBytes, &man)
 	Error(err)
-	
+	// Send to channel	
 	cman <- man
 }
 
@@ -123,11 +152,11 @@ func getCategoryInfo(id int, ccat chan Category) {
 	// The caller must close the response body when finished with it
 	defer response.Body.Close()
 	Error(err)
-	
+	// Convert to struct
 	var cat Category
 	err = json.Unmarshal(responseBytes, &cat)
 	Error(err)
-	
+	// Send to channel	
 	ccat <- cat
 }
 
