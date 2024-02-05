@@ -40,9 +40,7 @@ type Category struct {
 }
 
 func main() {
-	
-	cars := getListLength()
-	
+		
 	// Change this int for different model
 	id := 1
 	
@@ -51,7 +49,9 @@ func main() {
 	cmod := make(chan Model)
 	ccat := make(chan Category)
 	
-	for i := 1; i < cars+1; i++ {
+	// List all cars
+	listlength := getListLength()
+	for i := 1; i < listlength + 1; i++ {
 		go getModelInfo(i, cmod)	
 		model := <-cmod
 		fmt.Print("Car ", i, ": ", model.Name, "\n")
