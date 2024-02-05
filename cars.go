@@ -1,11 +1,11 @@
 package main
 
 import (
-    "fmt"
-    "io"
-    "log"
-    "net/http"
-    "os"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"os"
 	"strconv"
 	"encoding/json"
 )
@@ -21,22 +21,22 @@ type Model struct {
 }
 
 type Specifications struct {
-	Engine       string `json:"engine"`
-	Horsepower   int    `json:"horsepower"`
-	Transmission string `json:"transmission"`
-	Drivetrain   string `json:"drivetrain"`
+	Engine       string  `json:"engine"`
+	Horsepower   int     `json:"horsepower"`
+	Transmission string  `json:"transmission"`
+	Drivetrain   string  `json:"drivetrain"`
 }
 
 type Manufacturer struct {
-	ID				int			`json:"id"`
-	Manufacturer	string		`json:"name"`
-	Country			string		`json:"country"`
-	Founded			int			`json:"foundingYear"`
+    ID            int     `json:"id"`
+    Manufacturer  string  `json:"name"`
+    Country       string  `json:"country"`
+    Founded	      int     `json:"foundingYear"`
 }
 
 type Category struct {
-	ID				int			`json:"id"`
-	Name			string		`json:"name"`
+    ID            int     `json:"id"`
+    Name          string  `json:"name"`
 }
 
 func main() {
