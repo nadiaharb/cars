@@ -79,7 +79,7 @@ func getModelInfo(id int, cmod chan Model) {
     // Convert *http.Response to []byte
     responseBytes, err := io.ReadAll(response.Body)
 	// The caller must close the response body when finished with it
-//	defer response.Body.Close()
+	defer response.Body.Close()
 	Error(err)
 	// Convert to struct
 	var mod Model
@@ -100,7 +100,7 @@ func getManufacturerInfo(id int, cman chan Manufacturer) {
     // Convert *http.Response to []byte
     responseBytes, err := io.ReadAll(response.Body)
 	// The caller must close the response body when finished with it
-//	defer response.Body.Close()
+	defer response.Body.Close()
 	Error(err)
 	
 	var man Manufacturer
@@ -121,7 +121,7 @@ func getCategoryInfo(id int, ccat chan Category) {
     // Convert *http.Response to []byte
     responseBytes, err := io.ReadAll(response.Body)
 	// The caller must close the response body when finished with it
-//	defer response.Body.Close()
+	defer response.Body.Close()
 	Error(err)
 	
 	var cat Category
