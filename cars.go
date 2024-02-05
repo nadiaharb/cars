@@ -76,8 +76,8 @@ func getModelInfo(id int, cmod chan Model) {
 	url := "http://localhost:3000/api/models/" + num
 	response, err := http.Get(url)
 	Error(err)
-    // Convert *http.Response to []byte
-    responseBytes, err := io.ReadAll(response.Body)
+	// Convert *http.Response to []byte
+	responseBytes, err := io.ReadAll(response.Body)
 	// The caller must close the response body when finished with it
 	defer response.Body.Close()
 	Error(err)
@@ -97,8 +97,8 @@ func getManufacturerInfo(id int, cman chan Manufacturer) {
 	url := "http://localhost:3000/api/manufacturers/" + num
 	response, err := http.Get(url)
 	Error(err)
-    // Convert *http.Response to []byte
-    responseBytes, err := io.ReadAll(response.Body)
+	// Convert *http.Response to []byte
+	responseBytes, err := io.ReadAll(response.Body)
 	// The caller must close the response body when finished with it
 	defer response.Body.Close()
 	Error(err)
@@ -118,8 +118,8 @@ func getCategoryInfo(id int, ccat chan Category) {
 	url := "http://localhost:3000/api/categories/" + num
 	response, err := http.Get(url)
 	Error(err)
-    // Convert *http.Response to []byte
-    responseBytes, err := io.ReadAll(response.Body)
+	// Convert *http.Response to []byte
+	responseBytes, err := io.ReadAll(response.Body)
 	// The caller must close the response body when finished with it
 	defer response.Body.Close()
 	Error(err)
