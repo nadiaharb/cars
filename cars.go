@@ -43,48 +43,39 @@ var listlength int
 var terminal bool = true
 
 func main() {
-		
-	// Change this int for different model
-	id := 1
 	
-	// Channels
-	cman := make(chan Manufacturer)
-	cmod := make(chan Model)
-	ccat := make(chan Category)
-	
-	// Get number of cars
+	// Get total number of cars
 	listlength = getListLength()
-
-	// List all cars
-	var allcars []string = getListAll()
-	allcars = allcars //line not needed
-				  	
+	
+	// For use in frontend
 	// List all categories appearing in cars list
 	categories := getListCategories()
-	categories = categories	//useless
-	
+	categories = categories	//useless	
 	// Get horsepower range
 	minhp, maxhp := getRangeHp()
 	minhp = minhp	//temporary
 	maxhp = maxhp	//to avoid errors
+	// Fetch all info for 1 car. Returns 3 structs
+	id := 1
+	carmod, carman, carcat := getCarData(id)	
+	carmod = carmod //for
+	carman = carman //no
+	carcat = carcat //errors
 	
+	// Filter
+	// User selected categories
+	var filcats = []int {1,2,3,4}
+	// User selected horsepower range
+	var filhpfrom int = 300
+	var filhpto int = 0	
 	
-	
-	// Fetch model info
-	go getModelInfo(id, cmod)	
-	model := <-cmod
-	fmt.Print("Model info:\n", model, "\n\n")
-	
-	// Fetch manufacturer info
-	go getManufacturerInfo(id, cman)	
-	manufacturer := <-cman	
-	fmt.Print("Manufacturer info:\n", manufacturer, "\n\n")
-	
-	// Fetch category info
-	go getCategoryInfo(id, ccat)	
-	category := <-ccat	
-	fmt.Print("Category info:\n", category, "\n\n")
-	
+	// Filter by category and hp
+	var filteredcars []string = getListFiltered(filcats, filhpfrom, filhpto)
+	filteredcars = filteredcars //unnecessary line
+
+	// List all cars. Probably not needed, filter outputs full list with 0 input
+	var allcars []string = getListAll()
+	allcars = allcars //line not needed	
 }
 
 // Total number of cars in list
@@ -119,6 +110,30 @@ func getListAll() []string {
 	}
 	if terminal {fmt.Println()}
 	return allcars
+}
+// Complete data for 1 car
+func getCarData(id int) (Model, Manufacturer, Category) {
+	// Channels
+	cmod := make(chan Model)
+	cman := make(chan Manufacturer)
+	ccat := make(chan Category)
+	
+	// Fetch model info
+	go getModelInfo(id, cmod)	
+	model := <-cmod
+	if terminal {fmt.Print("Model info:\n", model, "\n\n")}
+	
+	// Fetch manufacturer info
+	go getManufacturerInfo(id, cman)	
+	manufacturer := <-cman	
+				 if terminal {fmt.Print("Manufacturer info:\n", manufacturer, "\n\n")}
+	
+	// Fetch category info
+	go getCategoryInfo(id, ccat)	
+	category := <-ccat	
+				 if terminal {fmt.Print("Category info:\n", category, "\n\n")}
+	
+	return model, manufacturer, category	
 }
 // All different appearing categories
 func getListCategories() []int {
@@ -162,6 +177,27 @@ func getRangeHp() (int, int) {
 	}
 	if terminal {fmt.Print("Min.horsepower: ", minhp, " Max.horsepower: ", maxhp,  "\n\n")}
 	return minhp, maxhp
+}
+// Filter by category and horsepower
+func getListFiltered(filcats []int, filhpfrom int, filhpto int) []string {
+	var filcars []string
+	var filcatsum int
+	cmod := make(chan Model)
+	// In case no categories are selected
+	for i := 0; i < len(filcats); i++ {
+		filcatsum += filcats[i]
+	}
+	if terminal {fmt.Println("List of filtered cars:")}
+	for i := 1; i < listlength + 1; i++ {
+		go getModelInfo(i, cmod)
+		model := <-cmod
+		if (slices.Contains(filcats, model.CategoryID) || filcatsum == 0) && (model.Specifications.Horsepower >= filhpfrom || filhpfrom == 0) && (model.Specifications.Horsepower <= filhpto || filhpto == 0) {
+		filcars = append(filcars, model.Name)
+		if terminal {fmt.Print("Car ", i, ": ", model.Name, "\n")}
+		}
+	}
+	if terminal {fmt.Println()}
+	return filcars
 }
 // Goroutine fetching model info from API
 func getModelInfo(id int, cmod chan Model) {
