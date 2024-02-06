@@ -8,6 +8,7 @@ import (
 	"os"
 	"strconv"
 	"encoding/json"
+	"slices"
 )
 
 type Model struct {
@@ -19,21 +20,18 @@ type Model struct {
 	Specifications Specifications `json:"specifications"`
 	Image          string         `json:"image"`
 }
-
 type Specifications struct {
 	Engine       string  `json:"engine"`
 	Horsepower   int     `json:"horsepower"`
 	Transmission string  `json:"transmission"`
 	Drivetrain   string  `json:"drivetrain"`
 }
-
 type Manufacturer struct {
     ID            int     `json:"id"`
     Manufacturer  string  `json:"name"`
     Country       string  `json:"country"`
     Founded	      int     `json:"foundingYear"`
 }
-
 type Category struct {
     ID            int     `json:"id"`
     Name          string  `json:"name"`
@@ -49,8 +47,11 @@ func main() {
 	cmod := make(chan Model)
 	ccat := make(chan Category)
 	
-	// List all cars
+	// Get number of cars
 	listlength := getListLength()
+
+	// List all cars
+	fmt.Println("List of all cars:")
 	for i := 1; i < listlength + 1; i++ {
 		go getModelInfo(i, cmod)	
 		model := <-cmod
@@ -58,22 +59,38 @@ func main() {
 	}
 	fmt.Println()
 				  	
+	// List all categories appearing in cars list
+	fmt.Println("List of all different categories:")
+	var categories []int	// Categories by id
+	for i := 1; i < listlength + 1; i++ {
+		go getModelInfo(i, cmod)	
+		model := <-cmod
+		if !slices.Contains(categories, model.CategoryID) { 
+			categories = append(categories, model.CategoryID)
+    	}		
+	}
+	for i := 0; i < len(categories); i++ {	
+		go getCategoryInfo(categories[i], ccat)
+		category := <-ccat	
+		fmt.Print("Category ID: ", categories[i], " name: ", category.Name,  "\n")
+	}
+	fmt.Println()
+	
+	
+	
 	// Fetch model info
 	go getModelInfo(id, cmod)	
 	model := <-cmod
-	
 	fmt.Print("Model info:\n", model, "\n\n")
 	
 	// Fetch manufacturer info
 	go getManufacturerInfo(id, cman)	
-	manufacturer := <-cman
-	
+	manufacturer := <-cman	
 	fmt.Print("Manufacturer info:\n", manufacturer, "\n\n")
 	
 	// Fetch category info
 	go getCategoryInfo(id, ccat)	
-	category := <-ccat
-	
+	category := <-ccat	
 	fmt.Print("Category info:\n", category, "\n\n")
 	
 }
@@ -96,7 +113,6 @@ func getListLength() int {
 	fmt.Print("Number of cars in list:\n", len(cat), "\n\n")
 	return len(cat)
 }
-
 func getModelInfo(id int, cmod chan Model) {
 	
     num := strconv.Itoa(id) 
@@ -117,7 +133,6 @@ func getModelInfo(id int, cmod chan Model) {
 	// Send to channel
 	cmod <- mod
 }
-
 func getManufacturerInfo(id int, cman chan Manufacturer) {
 	
     num := strconv.Itoa(id) 
@@ -138,7 +153,6 @@ func getManufacturerInfo(id int, cman chan Manufacturer) {
 	// Send to channel	
 	cman <- man
 }
-
 func getCategoryInfo(id int, ccat chan Category) {
 	
     num := strconv.Itoa(id) 
