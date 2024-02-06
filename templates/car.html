@@ -1,28 +1,24 @@
-{{ define "title" }}Home Page{{ end }}
+
+    {{ define "title" }}Car Page{{ end }}
 
 {{ define "content" }}
-
- 
-<h1>Car Page</h1>
-
-<ul>
-    
-  
-        <li>
-            <strong>ManufacturerID:</strong> {{ .ManufacturerID }}<br>
-            <strong>CategoryID:</strong> {{ .CategoryID }}<br>
-            <strong>Year:</strong> {{ .Year }}<br>
-            <strong>Specification:</strong><br>
-            <strong>Engine:</strong> {{ .Specifications.Engine }}<br>
-            <strong>Horsepower:</strong> {{ .Specifications.Horsepower }}<br>
-            <strong>Transmission:</strong> {{ .Specifications.Transmission }}<br>
-            <strong>Drivetrain:</strong> {{ .Specifications.Drivetrain }}<br>
-            <!-- Add more fields as needed -->
-        </li>
-  
-</ul>
-
-{{ end }}
-
-
-
+    <ul>
+        <img src="{{ .Model.Image }}" alt="Car" class="carImg" />
+      
+            <li>
+                <strong>Manufacturer:</strong> {{ .Manufacturer.Manufacturer }}<br>
+                <strong>Manufacturer Country:</strong> {{ .Manufacturer.Country }}<br>
+                <strong>Manufacturer Founded:</strong> {{ .Manufacturer.Founded }}<br>
+                <strong>Category:</strong> {{ .Category.Name }}<br>
+                <strong>Year:</strong> {{ .Model.Year }}<br>
+                <strong>Specification:</strong><br>
+                <strong>Engine:</strong> {{ .Model.Specifications.Engine }}<br>
+                <strong>Horsepower:</strong> {{ .Model.Specifications.Horsepower }}<br>
+                <strong>Transmission:</strong> {{ .Model.Specifications.Transmission }}<br>
+                <strong>Drivetrain:</strong> {{ .Model.Specifications.Drivetrain }}<br>
+                <!-- Add more fields as needed -->
+            </li>
+      
+    </ul>
+	{{end}}
+	

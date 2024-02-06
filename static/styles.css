@@ -1,4 +1,23 @@
-.carImg{
-    width:25rem;
-    height:25rem;
+body {
+    background-color:#edffeb;	
+}
+
+* {
+font-family: "Ubuntu Mono", monospace;
+font-size: 23px;
+margin-left:20px;
+}
+
+button {
+margin-top: 0px;
+margin-left: 0px;
+}
+
+textarea {		
+    display: inline-block;	
+    min-height: 300px;
+    min-width: 500px;
+    width: 100%;
+    margin-left: -40px;
+    margin-top: 10px;
 }

@@ -1,94 +1,114 @@
 package main
 
 import (
+	"errors"
+	"fmt"
+	"log"
 	"net/http"
+	"os"
+	"strconv"
+	"strings"
+	// "strings"
+	// "unicode"
+	// "html"
 )
 
+// Structs
 type Model struct {
-	ID             int    `json:"id"`
-	Name           string `json:"name"`
-	ManufacturerID int    `json:"manufacturerId"`
-	CategoryID     int    `json:"categoryId"`
-	Year           int    `json:"year"`
-	Specifications struct {
-		Engine       string `json:"engine"`
-		Horsepower   int    `json:"horsepower"`
-		Transmission string `json:"transmission"`
-		Drivetrain   string `json:"drivetrain"`
-	} `json:"specifications"`
-	Image string `json:"image"`
+	ID             int            `json:"id"`
+	Name           string         `json:"name"`
+	ManufacturerID int            `json:"manufacturerId"`
+	CategoryID     int            `json:"categoryId"`
+	Year           int            `json:"year"`
+	Specifications Specifications `json:"specifications"`
+	Image          string         `json:"image"`
 }
-
+type Specifications struct {
+	Engine       string `json:"engine"`
+	Horsepower   int    `json:"horsepower"`
+	Transmission string `json:"transmission"`
+	Drivetrain   string `json:"drivetrain"`
+}
 type Manufacturer struct {
 	ID           int    `json:"id"`
 	Manufacturer string `json:"name"`
 	Country      string `json:"country"`
 	Founded      int    `json:"foundingYear"`
 }
-
 type Category struct {
 	ID   int    `json:"id"`
 	Name string `json:"name"`
 }
-
 type Data struct {
-	Message string
+	Model        Model
+	Manufacturer Manufacturer
+	Category     Category
 }
+
+// Total number of cars
+var listlength int
+
+// Terminal switch
+var terminal bool = false
+
+// Filter
+// User selected categories
+var filcats = []int{1, 2, 3, 4}
+
+// User selected horsepower range
+var filhpfrom int = 300
+var filhpto int = 0
+
+// api urls
+var modelsApi = "http://localhost:3000/api/models/"
+var catsApi = "http://localhost:3000/api/categories/"
+var manuactsApi = "http://localhost:3000/api/manufacturers/"
 
 func main() {
 
-	modelsCh := make(chan []Model)
-	manufactsCh := make(chan []Manufacturer)
+	// Get total number of cars
+	listlength = getListLength()
 
-	categoriesCh := make(chan []Category)
-
-	////////////HOME Page All Models///////
-	// Start a Goroutine to generate all models
-	GoroutineModels(modelsCh)
-	// Define the HTTP handler to serve the HTML page
-	http.HandleFunc("/", HandleHomePage(modelsCh))
-	/////////////////Categories All ////////////////
-	GoroutineCats(categoriesCh)
-	// Handle requests to the categories endpoint
-	http.HandleFunc("/categories", HandleCatsPage(categoriesCh))
-	/////////////////Manufacs All ////////////////
-	GoroutineMans(manufactsCh)
-	// Define the HTTP handler to serve the HTML page
-	http.HandleFunc("/manufacturers", HandleManPage(manufactsCh))
-
+	//home page
+	http.HandleFunc("/", indexHandler)
+	//filters
+	http.HandleFunc("/filter", filterHandler)
 	// Handle requests to the car/id  endpoint
 	http.HandleFunc("/car/", func(w http.ResponseWriter, r *http.Request) {
 
-		id := GetId(r.URL.Path)
-		url := "http://localhost:3000/api/models/" + id
+		id, _ := strconv.Atoi(GetId(r.URL.Path))
 
-		model := GetModelInfo(url)
-
-		DisplayCar(w, r, model)
+		model, man, cat := getCarData(id)
+		car := Data{
+			Model:        model,
+			Manufacturer: man,
+			Category:     cat,
+		}
+		carHandler(w, r, car)
 	})
-
-	// Handle requests to the manufacturer/id  endpoint
-	http.HandleFunc("/manufacturer/", func(w http.ResponseWriter, r *http.Request) {
-
-		id := GetId(r.URL.Path)
-		url := "http://localhost:3000/api/manufacturers/" + id
-
-		model := GetModelInfo(url)
-		//render HTML
-		DisplayCar(w, r, model)
-	})
-	// Handle requests to the category/id  endpoint
-	http.HandleFunc("/category/", func(w http.ResponseWriter, r *http.Request) {
-
-		id := GetId(r.URL.Path)
-		url := "http://localhost:3000/api/categories/" + id
-
-		model := GetModelInfo(url)
-		//render HTML
-		DisplayCar(w, r, model)
-	})
-
-	//run server
 	Server()
 
+}
+
+// Errorchecker
+func Error(err error) {
+	if err != nil {
+		fmt.Print(err.Error())
+		log.Fatal(err)
+		os.Exit(1)
+		panic(err)
+	}
+}
+
+// Extract the ID from the URL
+func GetId(urlPath string) string {
+
+	parts := strings.Split(urlPath, "/")
+	if len(parts) < 3 || parts[2] == "" {
+		//http.NotFound(w, r)
+		Error(errors.New("wrong url"))
+		return ""
+	}
+	id := parts[2]
+	return id
 }

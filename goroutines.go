@@ -2,71 +2,61 @@ package main
 
 import (
 	"encoding/json"
-	"fmt"
+	"io"
+	"net/http"
+	"strconv"
 )
 
-func GoroutineModels(modelsCh chan []Model) {
-	go func() {
-		for {
-			// Simulate data generation
-			bodyBuffer := ApiCall("http://localhost:3000/api/models")
+// Goroutine fetching model info from API
+func getModelInfo(id int, cmod chan Model) {
 
-			// Define a slice to hold the CarModel objects
-			var carModels []Model
+	num := strconv.Itoa(id)
+	responseBytes := fetchApi(modelsApi + num)
+	// Read from API
 
-			// Unmarshal the JSON array into a slice of CarModel objects
-			err := json.Unmarshal(bodyBuffer, &carModels)
-			if err != nil {
-				fmt.Println("Error unmarshaling JSON:", err)
-				return
-			}
-
-			// Send data to the channel
-			modelsCh <- carModels
-		}
-	}()
+	// Convert to struct
+	var mod Model
+	err := json.Unmarshal(responseBytes, &mod)
+	Error(err)
+	// Send to channel
+	cmod <- mod
 }
 
-func GoroutineCats(categoriesCh chan []Category) {
-	go func() {
-		for {
-			// Simulate data generation
-			bodyBuffer := ApiCall("http://localhost:3000/api/categories")
+// Goroutine fetching manufacturer info from API
+func getManufacturerInfo(id int, cman chan Manufacturer) {
 
-			// Define a slice to hold the CarModel objects
-			var categories []Category
-
-			// Unmarshal the JSON array into a slice of CarModel objects
-			err := json.Unmarshal(bodyBuffer, &categories)
-			if err != nil {
-				fmt.Println("Error unmarshaling JSON:", err)
-				return
-			}
-
-			// Send data to the channel
-			categoriesCh <- categories
-		}
-	}()
+	num := strconv.Itoa(id)
+	responseBytes := fetchApi(manuactsApi + num)
+	// Convert to struct
+	var man Manufacturer
+	err := json.Unmarshal(responseBytes, &man)
+	Error(err)
+	// Send to channel
+	cman <- man
 }
 
-func GoroutineMans(manufactsCh chan []Manufacturer) {
-	go func() {
-		for {
-			// Simulate data generation
-			bodyBuffer := ApiCall("http://localhost:3000/api/manufacturers")
+// Goroutine fetching category info from API
+func getCategoryInfo(id int, ccat chan Category) {
 
-			// Define a slice to hold the CarModel objects
-			var manufacturers []Manufacturer
+	num := strconv.Itoa(id)
+	responseBytes := fetchApi(catsApi + num)
 
-			// Unmarshal the JSON array into a slice of CarModel objects
-			err := json.Unmarshal(bodyBuffer, &manufacturers)
-			if err != nil {
-				fmt.Println("Error unmarshaling JSON:", err)
-				return
-			}
+	// Convert to struct
+	var cat Category
+	err := json.Unmarshal(responseBytes, &cat)
+	Error(err)
+	// Send to channel
+	ccat <- cat
+}
 
-			// Send data to the channel
-			manufactsCh <- manufacturers
-		}
-	}()
+func fetchApi(url string) []byte {
+	response, err := http.Get(url)
+	Error(err)
+	// Convert *http.Response to []byte
+	responseBytes, err := io.ReadAll(response.Body)
+	// The caller must close the response body when finished with it
+	defer response.Body.Close()
+	Error(err)
+	return responseBytes
+
 }
