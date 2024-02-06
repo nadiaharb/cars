@@ -1,0 +1,22 @@
+{{ define "title" }}Manufacturer{{ end }}
+
+{{ define "content" }}
+
+ 
+<h1>Manufacturers</h1>
+
+<ul>
+    
+    {{ range . }}
+        <li>
+            <strong>Id:</strong> {{ .ID }}<br>
+            <strong>Manufacturer:</strong> {{ .Manufacturer }}<br>
+            <strong>Country:</strong> {{ .Country }}<br>
+            <strong>Founded:</strong> {{ .Founded }}<br>
+           
+            <!-- Add more fields as needed -->
+        </li>
+        {{ end }}
+</ul>
+
+{{ end }}

@@ -1,0 +1,36 @@
+{{ define "title" }}Home Page{{ end }}
+
+{{ define "content" }}
+
+ 
+<h1>Home Page</h1>
+
+<ul>
+    <li>  <form action="/manufacturers" method="get">
+        <!-- Submit button -->
+        <button type="submit">Get Manufacturers</button>
+    </form></li>
+    <li>  <form action="/categories" method="get">
+        <!-- Submit button -->
+        <button type="submit">Get Categories</button>
+    </form></li>
+</ul>
+<h1>Car Models</h1>
+<ul>
+    {{ range . }}
+        <li>
+            <strong>ID:</strong> {{ .ID }}<br>
+            <a href="/car/{{.ID}}">  <strong>Name:</strong> {{ .Name }}<br></a>
+            <strong>Image</strong> {{ .Image }}<br>
+            <img src="{{ .Image }}" alt="Car" class="carImg" />
+         
+            <!-- Add more fields as needed -->
+        </li>
+    {{ end }}
+</ul>
+
+{{ end }}
+
+
+
+
