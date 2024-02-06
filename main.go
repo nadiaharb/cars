@@ -31,6 +31,10 @@ type Category struct {
 	Name string `json:"name"`
 }
 
+type Data struct {
+	Message string
+}
+
 func main() {
 
 	modelsCh := make(chan []Model)
@@ -38,25 +42,19 @@ func main() {
 
 	categoriesCh := make(chan []Category)
 
-	//Fetch all models
-	go FetchModels("http://localhost:3000/api/models", modelsCh)
-	models := <-modelsCh
-	go FetchManufacts("http://localhost:3000/api/manufacturers", manufactsCh)
-	manufacturers := <-manufactsCh
-	go FetchCats("http://localhost:3000/api/categories", categoriesCh)
-	categories := <-categoriesCh
-	// Handle requests to the root endpoint
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		DisplayHomePage(w, r, models)
-	})
-	// Handle requests to the manufacturers endpoint
-	http.HandleFunc("/manufacturers", func(w http.ResponseWriter, r *http.Request) {
-		DisplayManPage(w, r, manufacturers)
-	})
+	////////////HOME Page All Models///////
+	// Start a Goroutine to generate all models
+	GoroutineModels(modelsCh)
+	// Define the HTTP handler to serve the HTML page
+	http.HandleFunc("/", HandleHomePage(modelsCh))
+	/////////////////Categories All ////////////////
+	GoroutineCats(categoriesCh)
 	// Handle requests to the categories endpoint
-	http.HandleFunc("/categories", func(w http.ResponseWriter, r *http.Request) {
-		DisplayCatPage(w, r, categories)
-	})
+	http.HandleFunc("/categories", HandleCatsPage(categoriesCh))
+	/////////////////Manufacs All ////////////////
+	GoroutineMans(manufactsCh)
+	// Define the HTTP handler to serve the HTML page
+	http.HandleFunc("/manufacturers", HandleManPage(manufactsCh))
 
 	// Handle requests to the car/id  endpoint
 	http.HandleFunc("/car/", func(w http.ResponseWriter, r *http.Request) {

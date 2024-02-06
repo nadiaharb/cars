@@ -6,60 +6,51 @@ import (
 	"text/template"
 )
 
-func DisplayHomePage(w http.ResponseWriter, r *http.Request, carModels []Model) {
+func HandleHomePage(modelsCh chan []Model) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		// Create a new template
+		tmpl := template.Must(template.ParseFiles("templates/base.html", "templates/home.html"))
 
-	// Parse the HTML template
-	tmpl, err := template.ParseFiles("templates/base.html", "templates/home.html")
-	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
-		fmt.Println("Error parsing template:", err)
-		return
+		// Read data from the channel
+		carModels := <-modelsCh
+
+		// Execute the template with the data
+		if err := tmpl.Execute(w, carModels); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
 	}
-
-	// Execute the template with the provided data slice
-	err = tmpl.Execute(w, carModels)
-	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
-		fmt.Println("Error executing template:", err)
-		return
-	}
-
 }
-func DisplayManPage(w http.ResponseWriter, r *http.Request, manufacturers []Manufacturer) {
 
-	// Parse the HTML template
-	tmpl, err := template.ParseFiles("templates/base.html", "templates/manufacs.html")
-	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
-		fmt.Println("Error parsing template:", err)
-		return
+func HandleCatsPage(categoriesCh chan []Category) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		// Create a new template
+		tmpl := template.Must(template.ParseFiles("templates/base.html", "templates/categories.html"))
+
+		// Read data from the channel
+		categories := <-categoriesCh
+
+		// Execute the template with the data
+		if err := tmpl.Execute(w, categories); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
 	}
-
-	// Execute the template with the provided data slice
-	err = tmpl.Execute(w, manufacturers)
-	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
-		fmt.Println("Error executing template:", err)
-		return
-	}
-
 }
-func DisplayCatPage(w http.ResponseWriter, r *http.Request, categories []Category) {
 
-	// Parse the HTML template
-	tmpl, err := template.ParseFiles("templates/base.html", "templates/categories.html")
-	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
-		fmt.Println("Error parsing template:", err)
-		return
-	}
+func HandleManPage(manufactsCh chan []Manufacturer) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		// Create a new template
+		tmpl := template.Must(template.ParseFiles("templates/base.html", "templates/manufacs.html"))
 
-	// Execute the template with the provided data slice
-	err = tmpl.Execute(w, categories)
-	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
-		fmt.Println("Error executing template:", err)
-		return
+		// Read data from the channel
+		categories := <-manufactsCh
+
+		// Execute the template with the data
+		if err := tmpl.Execute(w, categories); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
 	}
 
 }
