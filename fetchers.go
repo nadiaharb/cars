@@ -48,7 +48,7 @@ func getCarData(id int) (Model, Manufacturer, Category) {
 	}
 
 	// Fetch category info
-	go getCategoryInfo(id, ccat)
+	go getCategoryInfo(model.CategoryID, ccat)
 	category := <-ccat
 	if terminal {
 		fmt.Print("Category info:\n", category, "\n\n")
