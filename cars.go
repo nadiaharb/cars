@@ -11,6 +11,7 @@ import (
 	"slices"
 )
 
+// Structs
 type Model struct {
 	ID             int            `json:"id"`
 	Name           string         `json:"name"`
@@ -36,6 +37,10 @@ type Category struct {
     ID            int     `json:"id"`
     Name          string  `json:"name"`
 }
+// Total number of cars
+var listlength int
+// Terminal switch
+var terminal bool = true
 
 func main() {
 		
@@ -48,49 +53,21 @@ func main() {
 	ccat := make(chan Category)
 	
 	// Get number of cars
-	listlength := getListLength()
+	listlength = getListLength()
 
 	// List all cars
-	fmt.Println("List of all cars:")
-	for i := 1; i < listlength + 1; i++ {
-		go getModelInfo(i, cmod)	
-		model := <-cmod
-		fmt.Print("Car ", i, ": ", model.Name, "\n")
-	}
-	fmt.Println()
+	var allcars []string = getListAll()
+	allcars = allcars //line not needed
 				  	
 	// List all categories appearing in cars list
-	fmt.Println("List of all different categories:")
-	var categories []int	// Categories by id
-	for i := 1; i < listlength + 1; i++ {
-		go getModelInfo(i, cmod)	
-		model := <-cmod
-		if !slices.Contains(categories, model.CategoryID) { 
-			categories = append(categories, model.CategoryID)
-    	}		
-	}
-	for i := 0; i < len(categories); i++ {	
-		go getCategoryInfo(categories[i], ccat)
-		category := <-ccat	
-		fmt.Print("Category ID: ", categories[i], " name: ", category.Name,  "\n")
-	}
-	fmt.Println()
+	categories := getListCategories()
+	categories = categories	//useless
 	
 	// Get horsepower range
-	fmt.Println("Horsepower range:")
-	var minhp int = 10000
-	var maxhp int
-	for i := 1; i < listlength + 1; i++ {
-		go getModelInfo(i, cmod)	
-		model := <-cmod
-		if model.Specifications.Horsepower > maxhp { 
-			maxhp = model.Specifications.Horsepower
-    	}
-		if model.Specifications.Horsepower < minhp { 
-			minhp = model.Specifications.Horsepower
-    	}		
-	}
-		fmt.Print("Min. horsepower: ", minhp, " Max. horsepower: ", maxhp,  "\n\n")
+	minhp, maxhp := getRangeHp()
+	minhp = minhp	//temporary
+	maxhp = maxhp	//to avoid errors
+	
 	
 	
 	// Fetch model info
@@ -110,6 +87,7 @@ func main() {
 	
 }
 
+// Total number of cars in list
 func getListLength() int {
 		
 	// Read from API
@@ -125,9 +103,67 @@ func getListLength() int {
 	err = json.Unmarshal(responseBytes, &cat)
 	Error(err)
 	
-	fmt.Print("Number of cars in list:\n", len(cat), "\n\n")
+	if terminal {fmt.Print("Number of cars in list:\n", len(cat), "\n\n")}
 	return len(cat)
 }
+// List of all cars
+func getListAll() []string {
+	var allcars []string
+	cmod := make(chan Model)
+	if terminal {fmt.Println("List of all cars:")}	
+	for i := 1; i < listlength + 1; i++ {
+		go getModelInfo(i, cmod)
+		model := <-cmod
+		allcars = append(allcars, model.Name)
+		if terminal {fmt.Print("Car ", i, ": ", model.Name, "\n")}
+	}
+	if terminal {fmt.Println()}
+	return allcars
+}
+// All different appearing categories
+func getListCategories() []int {
+	cmod := make(chan Model)
+	var categories []int	// Categories by id
+	for i := 1; i < listlength + 1; i++ {
+		go getModelInfo(i, cmod)	
+		model := <-cmod
+		if !slices.Contains(categories, model.CategoryID) { 
+			categories = append(categories, model.CategoryID)
+    	}		
+	}
+	
+	if terminal {
+		// List all categories appearing in cars list with name
+		ccat := make(chan Category)
+		for i := 0; i < len(categories); i++ {
+			go getCategoryInfo(categories[i], ccat)
+			category := <-ccat	
+			fmt.Print("Category ID: ", categories[i], " name: ", category.Name,  "\n")
+		}
+	fmt.Println()
+	}
+	
+	return categories
+}
+// Range of horsepower in list
+func getRangeHp() (int, int) {
+	var minhp int = 10000
+	var maxhp int
+	cmod := make(chan Model)
+	for i := 1; i < listlength + 1; i++ {
+		go getModelInfo(i, cmod)	
+		model := <-cmod
+		if model.Specifications.Horsepower > maxhp { 
+			maxhp = model.Specifications.Horsepower
+    	}
+		if model.Specifications.Horsepower < minhp { 
+			minhp = model.Specifications.Horsepower
+    	}		
+	}
+	if terminal {fmt.Print("Min.horsepower: ", minhp, " Max.horsepower: ", maxhp,  "\n\n")}
+	return minhp, maxhp
+}
+// Goroutine fetching model info from API
 func getModelInfo(id int, cmod chan Model) {
 	
     num := strconv.Itoa(id) 
@@ -148,6 +184,7 @@ func getModelInfo(id int, cmod chan Model) {
 	// Send to channel
 	cmod <- mod
 }
+// Goroutine fetching manufacturer info from API
 func getManufacturerInfo(id int, cman chan Manufacturer) {
 	
     num := strconv.Itoa(id) 
@@ -168,6 +205,7 @@ func getManufacturerInfo(id int, cman chan Manufacturer) {
 	// Send to channel	
 	cman <- man
 }
+// Goroutine fetching category info from API
 func getCategoryInfo(id int, ccat chan Category) {
 	
     num := strconv.Itoa(id) 
