@@ -76,6 +76,21 @@ func main() {
 	}
 	fmt.Println()
 	
+	// Get horsepower range
+	fmt.Println("Horsepower range:")
+	var minhp int = 10000
+	var maxhp int
+	for i := 1; i < listlength + 1; i++ {
+		go getModelInfo(i, cmod)	
+		model := <-cmod
+		if model.Specifications.Horsepower > maxhp { 
+			maxhp = model.Specifications.Horsepower
+    	}
+		if model.Specifications.Horsepower < minhp { 
+			minhp = model.Specifications.Horsepower
+    	}		
+	}
+		fmt.Print("Min. horsepower: ", minhp, " Max. horsepower: ", maxhp,  "\n\n")
 	
 	
 	// Fetch model info
