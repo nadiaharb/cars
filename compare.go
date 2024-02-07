@@ -5,6 +5,7 @@ import (
 	"net/http"
 )
 
+// /UPLOAD
 func CompareCarsList(w http.ResponseWriter, r *http.Request, id int) {
 
 	if len(compareList) < 2 {
