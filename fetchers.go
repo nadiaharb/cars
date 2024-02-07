@@ -41,7 +41,7 @@ func getCarData(id int) (Model, Manufacturer, Category) {
 	}
 
 	// Fetch manufacturer info
-	go getManufacturerInfo(id, cman)
+	go getManufacturerInfo(model.ManufacturerID, cman)
 	manufacturer := <-cman
 	if terminal {
 		fmt.Print("Manufacturer info:\n", manufacturer, "\n\n")
