@@ -36,16 +36,14 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 	
 	var fcars []Model
 	
-	if r.FormValue("submit") == "filter" {
-		
+	if r.FormValue("submit") == "filter" {		
 		// Get selected categories
 		var cats []string = r.Form["categories"]
 		var cati []int
 		for i := 0; i < len(cats); i++ {
 			c, _ := strconv.Atoi(cats[i])
 			cati = append(cati, c)
-		}
-		
+		}		
 		// Get textarea input
 		formhpfrom := r.FormValue("hpfrom")
 		formhpto := r.FormValue("hpto")
@@ -55,16 +53,12 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "Invalid HP from value", http.StatusBadRequest)
 			return
 		}
-
 		hpto, err := strconv.Atoi(formhpto)
 		if err != nil {
 			http.Error(w, "Invalid HP to value", http.StatusBadRequest)
 			return
 		}
-		
-		// Cats will be input from category selection
-//		var cats = []int{}
-		
+				
 		// Filter by category and hp
 		fcars = getListFiltered(cati, hpfrom, hpto)
 			if terminal { fmt.Println("Filtered cars: ", fcars) }
@@ -73,15 +67,17 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 ////////// Search //////////
 	
 	if r.FormValue("submit") == "find" {
-		// Get searchbar input
+		// Get searchbox input
 		find := r.FormValue("find")
-		fmt.Print("Keyword: ", find, "\n\n")
+		if terminal { fmt.Print("Keyword: ", find, "\n\n") }
 		
 		if strings.Contains(find, " ") {
 		http.Error(w, "Search box needs to have one keyword", http.StatusBadRequest)
 		return
 		}
+		// Filter by search keyword
 		fcars = getListFind(find)
+		if terminal { fmt.Println("Found cars: ", fcars) }
 	}
 	
 
