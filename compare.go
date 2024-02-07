@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"net/http"
 )
 
@@ -11,19 +10,10 @@ func CompareCarsList(w http.ResponseWriter, r *http.Request, id int) {
 	if len(compareList) < 2 {
 		compareList = append(compareList, id)
 
-	} else if len(compareList) == 2 {
-		// Set the status code to Bad Request
-		//w.WriteHeader(http.StatusBadRequest)
-
-		msg := "You have 2 cars in your list"
-		fmt.Println(msg)
-		return
+	} else if len(compareList) > 1 {
+		compareList[1] = id
 	}
-
-	if len(compareList) == 2 {
-		http.Redirect(w, r, "/compare", http.StatusSeeOther)
-
-	}
+	http.Redirect(w, r, "/compare", http.StatusSeeOther)
 
 }
 
