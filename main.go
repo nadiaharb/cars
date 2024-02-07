@@ -43,6 +43,8 @@ type Data struct {
 	Model        Model
 	Manufacturer Manufacturer
 	Category     Category
+	InList       bool
+	Message      string
 }
 
 // Total number of cars
@@ -58,6 +60,9 @@ var filcats = []int{1, 2, 3, 4}
 // User selected horsepower range
 var filhpfrom int = 300
 var filhpto int = 0
+
+// list of cars to be compared
+var compareList []int
 
 // api urls
 var modelsApi = "http://localhost:3000/api/models/"
@@ -85,6 +90,15 @@ func main() {
 			Category:     cat,
 		}
 		carHandler(w, r, car)
+	})
+	//Handle compare
+	http.HandleFunc("/compare", func(w http.ResponseWriter, r *http.Request) {
+		var cars []Data
+		for _, carId := range compareList {
+			cars = append(cars, getCompareCar(carId))
+		}
+
+		comparePageHandler(w, r, cars)
 	})
 	Server()
 
