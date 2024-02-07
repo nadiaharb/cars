@@ -34,6 +34,7 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 	
 ////////// Filter //////////
 	
+	
 	var fcars []Model
 	
 	if r.FormValue("submit") == "filter" {
