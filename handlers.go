@@ -32,45 +32,42 @@ func carHandler(w http.ResponseWriter, r *http.Request, car Data) {
 // Template handler filter
 func filterHandler(w http.ResponseWriter, r *http.Request) {
 	
-////////// Filter //////////
-	
+////////// Filter //////////	
 	
 	var fcars []Model
 	
 	if r.FormValue("submit") == "filter" {
 		
-	type Myform struct {
-	Cats []string `form:"categories[]"`
-	}
-
-	var myform Myform
-	r.Bind(&myform)
-
-	fmt.Println(myform.Tags)
+		// Get selected categories
+		var cats []string = r.Form["categories"]
+		var cati []int
+		for i := 0; i < len(cats); i++ {
+			c, _ := strconv.Atoi(cats[i])
+			cati = append(cati, c)
+		}
 		
-	// Get textarea input
-//		fmt.Println(r.FormValue("categories"))
-	formhpfrom := r.FormValue("hpfrom")
-	formhpto := r.FormValue("hpto")
+		// Get textarea input
+		formhpfrom := r.FormValue("hpfrom")
+		formhpto := r.FormValue("hpto")
 
-	hpfrom, err := strconv.Atoi(formhpfrom)
-	if err != nil {
-		http.Error(w, "Invalid HP from value", http.StatusBadRequest)
-		return
-	}
+		hpfrom, err := strconv.Atoi(formhpfrom)
+		if err != nil {
+			http.Error(w, "Invalid HP from value", http.StatusBadRequest)
+			return
+		}
 
-	hpto, err := strconv.Atoi(formhpto)
-	if err != nil {
-		http.Error(w, "Invalid HP to value", http.StatusBadRequest)
-		return
-	}
+		hpto, err := strconv.Atoi(formhpto)
+		if err != nil {
+			http.Error(w, "Invalid HP to value", http.StatusBadRequest)
+			return
+		}
 		
-	// Cats will be input from category selection
-	var cats = []int{}
+		// Cats will be input from category selection
+//		var cats = []int{}
 		
-	// Filter by category and hp
-	fcars = getListFiltered(cats, hpfrom, hpto)
-		if terminal { fmt.Println("Filtered cars: ", fcars) }
+		// Filter by category and hp
+		fcars = getListFiltered(cati, hpfrom, hpto)
+			if terminal { fmt.Println("Filtered cars: ", fcars) }
 	}
 	
 ////////// Search //////////
