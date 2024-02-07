@@ -20,19 +20,15 @@
 	</select>
 	<br>
 
-	<label for="hpfrom">HP from:</label><br>
-	<input type="text" id="hpfrom" name="hpfrom" value="10"><br>
+	<label for="hpfrom">Horsepower range:</label><br>
+	<input type="text" id="hpfrom" name="hpfrom" placeholder="Min. hp"><br>
 	<label for="hpto">HP to:</label><br>
-	<input type="text" id="hpto" name="hpto" value="1000"><br><br>
-	
-	<button id="filter" value="filter" type="submit" name="submit" title="Apply selected filters" >Filter</button>
-</form>
+	<input type="text" id="hpto" name="hpto" placeholder="Max. hp"><br><br>
 <br>
 
 <div class="search-container">
-	<form method="post" action="/filter">
 		<input type="text" id="find" placeholder="Search.." name="find">
-      	<button id="find" value="find" type="submit" name="submit" title="Look for keyword">Find</button>
+      	<button id="filter" value="filter" type="submit" name="submit" title="Apply selected filters" >Filter</button>
 	</form>
 </div>
 
