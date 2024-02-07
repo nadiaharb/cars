@@ -35,8 +35,20 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 ////////// Filter //////////
 	
 	var fcars []Model
+	
 	if r.FormValue("submit") == "filter" {
+		
+	type Myform struct {
+	Cats []string `form:"categories[]"`
+	}
+
+	var myform Myform
+	r.Bind(&myform)
+
+	fmt.Println(myform.Tags)
+		
 	// Get textarea input
+//		fmt.Println(r.FormValue("categories"))
 	formhpfrom := r.FormValue("hpfrom")
 	formhpto := r.FormValue("hpto")
 
@@ -57,7 +69,7 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 		
 	// Filter by category and hp
 	fcars = getListFiltered(cats, hpfrom, hpto)
-		fmt.Println("Filtered cars: ", fcars)
+		if terminal { fmt.Println("Filtered cars: ", fcars) }
 	}
 	
 ////////// Search //////////
