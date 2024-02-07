@@ -29,9 +29,11 @@ func carHandler(w http.ResponseWriter, r *http.Request, car Data) {
 }
 
 // Template handler filter
-
 func filterHandler(w http.ResponseWriter, r *http.Request) {
-
+	
+////////// Filter //////////
+	var fcars []Model
+	if r.FormValue("submit") == "filter" {
 	// Get textarea input
 	formhpfrom := r.FormValue("hpfrom")
 	formhpto := r.FormValue("hpto")
@@ -47,18 +49,35 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Invalid HP to value", http.StatusBadRequest)
 		return
 	}
-
+		
+	// Cats will be input from category selection
 	var cats = []int{}
+		
 	// Filter by category and hp
-	fcars := getListFiltered(cats, hpfrom, hpto)
-	fmt.Println("Filtere", fcars)
+	fcars = getListFiltered(cats, hpfrom, hpto)
+		fmt.Println("Filtered cars: ", fcars)
+	}
+	
+////////// Search //////////
+	
+	if r.FormValue("submit") == "find" {
+		// Get searchbar input
+		find := r.FormValue("find")
+		fmt.Print("Keyword: ", find, "\n\n")
+		fcars = getListFiltered([]int{0}, 300, 400)
+	}
+	
+	
+	
 	tmpl, err := template.ParseFiles("templates/base.html", "templates/filter.html")
 	if err != nil {
 		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 		fmt.Println("Error parsing template:", err)
 		return
 	}
-
+	
+	
+	
 	// Execute the template with the provided data slice
 	err = tmpl.Execute(w, fcars)
 	if err != nil {
