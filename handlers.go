@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 	"strconv"
+	"strings"
 )
 
 func carHandler(w http.ResponseWriter, r *http.Request, car Data) {
@@ -32,6 +33,7 @@ func carHandler(w http.ResponseWriter, r *http.Request, car Data) {
 func filterHandler(w http.ResponseWriter, r *http.Request) {
 	
 ////////// Filter //////////
+	
 	var fcars []Model
 	if r.FormValue("submit") == "filter" {
 	// Get textarea input
@@ -64,11 +66,16 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 		// Get searchbar input
 		find := r.FormValue("find")
 		fmt.Print("Keyword: ", find, "\n\n")
-		fcars = getListFiltered([]int{0}, 300, 400)
+		
+		if strings.Contains(find, " ") {
+		http.Error(w, "Search box needs to have one keyword", http.StatusBadRequest)
+		return
+		}
+		fcars = getListFind(find)
 	}
 	
-	
-	
+
+	// Template	
 	tmpl, err := template.ParseFiles("templates/base.html", "templates/filter.html")
 	if err != nil {
 		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
