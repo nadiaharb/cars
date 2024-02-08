@@ -50,7 +50,15 @@ var listlength int
 // list of cars to be compared
 var compareList []int
 
-// api urls
+// History
+var lastcar int
+var lastcategories []int
+var lasthpmin int
+var lasthpmax int
+var lastsearch string
+var savedcars []int
+
+// Api urls
 var modelsApi = "http://localhost:3000/api/models/"
 var catsApi = "http://localhost:3000/api/categories/"
 var manuactsApi = "http://localhost:3000/api/manufacturers/"
