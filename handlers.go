@@ -15,7 +15,8 @@ func carHandler(w http.ResponseWriter, r *http.Request, car Data) {
 		id := r.FormValue("id")
 		action := r.Form.Get("action")
 		idNum, _ := strconv.Atoi(id)
-
+		lastcar = idNum
+		
 		if action == "Compare" {
 			// Handle the event when the button is clicked with the ID
 
@@ -48,21 +49,24 @@ func carHandler(w http.ResponseWriter, r *http.Request, car Data) {
 }
 
 // Template handler filter
+var hpfrom int
+var hpto int
+var cati []int
+var find string
+
 func filterHandler(w http.ResponseWriter, r *http.Request) {
 
 	var fcars []Model
 
 	if r.FormValue("submit") == "filter" || r.FormValue("submit") == "find" {
+	
 		// Get selected categories
 		var cats []string = r.Form["categories"]
-		var cati []int
 		for i := 0; i < len(cats); i++ {
 			c, _ := strconv.Atoi(cats[i])
 			cati = append(cati, c)
 		}
 		// Get textarea input
-		var hpfrom int
-		var hpto int
 		var err error
 		formhpfrom := r.FormValue("hpfrom")
 		formhpto := r.FormValue("hpto")
@@ -86,7 +90,7 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		// Get searchbox input
-		find := r.FormValue("find")
+		find = r.FormValue("find")
 		if terminal {
 			fmt.Print("Keyword: ", find, "\n\n")
 		}
@@ -95,12 +99,22 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "\n\n\nInvalid keyword!\n\nSearch box needs to have one keyword or be left empty", http.StatusBadRequest)
 			return
 		}
+		lastcategories = cati
+		lasthpmin = hpfrom
+		lasthpmax = hpto
+		lastsearch = find
+	} else {
+		// Back to results
+		cati = lastcategories
+		hpfrom = lasthpmin
+		hpto = lasthpmax
+		find = lastsearch
+	}
 
-		// Filter by category, hp and keyword
-		fcars = getListFiltered(cati, hpfrom, hpto, find)
-		if terminal {
-			fmt.Println("Filtered cars: ", fcars)
-		}
+	// Filter by category, hp and keyword
+	fcars = getListFiltered(cati, hpfrom, hpto, find)
+	if terminal {
+		fmt.Println("Filtered cars: ", fcars)
 	}
 
 	// Template
@@ -122,13 +136,13 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 
 }
 
+// Template handler index
 func indexHandler(w http.ResponseWriter, r *http.Request) {
 	cars := getListAll()
 	err := r.ParseForm()
 	if err != nil {
 		log.Fatal(err)
 	}
-	// Template handler index
 	// Parse the HTML template
 	tmpl, err := template.ParseFiles("templates/base.html", "templates/index.html")
 	if err != nil {
@@ -146,8 +160,7 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 
 }
 
-//handle compare page
-
+// Handle compare page
 func comparePageHandler(w http.ResponseWriter, r *http.Request, cars []Data) {
 	if r.Method == http.MethodPost {
 		// Get the ID value from the form
