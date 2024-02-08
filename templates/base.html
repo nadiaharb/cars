@@ -8,14 +8,21 @@
  
 </head>
 <body>
-    <header>
-        <a href="/"> <button  >Home Page</button></a>
-        <a href="/compare"> <button  >Compare Page</button></a>
-    </header>
-   
+    <header class="header">
+        <a href="#default" class="logo">CARS</a>
+        <div class="header-right">
+          <a href="/" class="active" > <button class="btns"  >Home Page</button></a>
+    <a href="/compare"> <button  class="btns" >Compare Page</button></a>
+        </div>
         
-
-
+       
+    </header>
+    {{ block "nav" . }}
+    {{.}} 
+    
+     {{ end }}
+ 
+    
 
 <!-- Main content area -->
 <main>
@@ -26,7 +33,7 @@
 </main>
 
 <footer>
-    
+    <div class="footer">&copy;<span id="year">2024</span><span> Cars project for Kood/Johvi. All rights reserved.</span></div>
 </footer>
 </body>
 </html>
