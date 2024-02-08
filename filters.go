@@ -14,7 +14,7 @@ import (
 func getListLength() int {
 
 	// Read from API
-	response, err := http.Get("http://localhost:3000/api/categories/")
+	response, err := http.Get(modelsApi)
 	Error(err)
 	// Convert *http.Response to []byte
 	responseBytes, err := io.ReadAll(response.Body)
@@ -22,35 +22,14 @@ func getListLength() int {
 	defer response.Body.Close()
 	Error(err)
 	// Convert to struct
-	var cat []Category
-	err = json.Unmarshal(responseBytes, &cat)
+	var mod []Model
+	err = json.Unmarshal(responseBytes, &mod)
 	Error(err)
 
 	if terminal {
-		fmt.Print("Number of cars in list:\n", len(cat), "\n\n")
+		fmt.Print("Number of cars in list:\n", len(mod), "\n\n")
 	}
-	return len(cat)
-}
-
-// Range of horsepower in list
-func getRangeHp() (int, int) {
-	var minhp int = 10000
-	var maxhp int
-	cmod := make(chan Model)
-	for i := 1; i < listlength+1; i++ {
-		go getModelInfo(i, cmod)
-		model := <-cmod
-		if model.Specifications.Horsepower > maxhp {
-			maxhp = model.Specifications.Horsepower
-		}
-		if model.Specifications.Horsepower < minhp {
-			minhp = model.Specifications.Horsepower
-		}
-	}
-	if terminal {
-		fmt.Print("Min.horsepower: ", minhp, " Max.horsepower: ", maxhp, "\n\n")
-	}
-	return minhp, maxhp
+	return len(mod)
 }
 
 // Filter and search
