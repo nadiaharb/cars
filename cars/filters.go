@@ -37,12 +37,12 @@ func getListFiltered(filcats []int, filhpfrom int, filhpto int, find string) []M
 	
 	var fcars []Model
 	var filcatsum int
-	
+/*	
 	lastcategories = filcats
 	lasthpmin int
 	lasthpmax int
 	lastsearch string
-	
+*/	
 	// Search is not case sensitive
 	find = strings.ToLower(find)
 	// Channels
