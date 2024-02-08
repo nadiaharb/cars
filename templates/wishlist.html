@@ -1,0 +1,50 @@
+
+{{ define "title" }}Wishlist{{ end }}
+
+
+{{ define "content" }}
+
+
+
+
+  
+          
+                 <div class="cars_container" >
+    {{ range . }}
+        
+           
+            
+           
+            
+		<div class="car">	<a href="/car/{{.Model.ID}}">   
+				<img src="{{ .Model.Image }}" alt="Car" class="car_img" />
+				<strong>{{ .Model.Name }}</strong>
+		</a>
+	</div>
+            <!-- Add more fields as needed -->
+            <form method="post">
+       
+                <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
+                            <button type="submit" name="action" value="RemoveWish">Remove</button>
+                          
+                           
+                
+            </form>
+        
+    {{ end }}
+
+
+	</div>
+      <!-- Add more fields as needed -->
+      <form method="post">
+       
+    
+                  
+                  
+                    <button type="submit" name="action" value="Clear">Clear List</button>
+        
+    </form>
+   
+</div>
+</div>
+{{end}}

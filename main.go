@@ -41,6 +41,7 @@ type Data struct {
 	Manufacturer Manufacturer
 	Category     Category
 	InList       bool
+	InWish       bool
 	Message      string
 }
 
@@ -49,6 +50,9 @@ var listlength int
 
 // list of cars to be compared
 var compareList []int
+
+// list of cars in wish list
+var wishList []int
 
 // History
 var lastcar int
@@ -92,9 +96,18 @@ func main() {
 	http.HandleFunc("/compare", func(w http.ResponseWriter, r *http.Request) {
 		var cars []Data
 		for _, carId := range compareList {
-			cars = append(cars, getCompareCar(carId))
+			cars = append(cars, getListCar(carId))
 		}
 		comparePageHandler(w, r, cars)
+	})
+	////Handle wishlist
+	http.HandleFunc("/wishlist", func(w http.ResponseWriter, r *http.Request) {
+		var cars []Data
+		for _, carId := range wishList {
+			cars = append(cars, getListCar(carId))
+		}
+
+		wishPageHandler(w, r, cars)
 	})
 	Server()
 }

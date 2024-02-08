@@ -1,12 +1,34 @@
 
-    {{ define "title" }}Car Page{{ end }}
+{{ define "title" }}Car Page{{ end }}
 
 {{ define "content" }}
 
-    <ul>
-        <img src="{{ .Model.Image }}" alt="Car" class="carImg" />
-      
-            <li>
+    <div class="car_container">
+        <div>
+        <img src="{{ .Model.Image }}" alt="Car" class="car_img_md" />
+        <div class="btns_car_page">
+        <form method="post">
+            {{if .InList}}
+        <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
+                    <button type="submit" name="action" value="Remove" class="mainbtns btnscar">Remove</button>
+         {{else}}
+         <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
+         <button type="submit" name="action" value="Compare" class="mainbtns btnscar">Compare</button>
+         {{end}}
+    </form>
+    <form method="post" >
+        {{if .InWish}}
+     
+    <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
+                <button type="submit" name="action" value="RemoveWish" class="mainbtns btnscar"><i class="far fa-heart" aria-hidden style="font-size:24px; padding-right: 0.5rem;"></i></i>Whishlist</button>
+     {{else}}
+     <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
+     <button type="submit" name="action" value="AddWish" class="mainbtns btnscar"><i class="fa fa-heart" style="font-size:24px; padding-right: 0.5rem;"></i>Wishlist</button>
+     {{end}}
+</form>
+</div>
+        </div>
+            <div>
                 <strong>Manufacturer:</strong> {{ .Manufacturer.Manufacturer }}<br>
                 <strong>Manufacturer Country:</strong> {{ .Manufacturer.Country }}<br>
                 <strong>Manufacturer Founded:</strong> {{ .Manufacturer.Founded }}<br>
@@ -18,18 +40,10 @@
                 <strong>Transmission:</strong> {{ .Model.Specifications.Transmission }}<br>
                 <strong>Drivetrain:</strong> {{ .Model.Specifications.Drivetrain }}<br>
                 <!-- Add more fields as needed -->
-            </li>
+            </div>
       
-    </ul>
-    <form method="post">
-            {{if .InList}}
-        <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
-                    <button type="submit" name="action" value="Remove">Remove</button>
-         {{else}}
-         <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
-         <button type="submit" name="action" value="Compare">Compare</button>
-         {{end}}
-    </form>
+        </div>
+  
    
 
 	{{end}}

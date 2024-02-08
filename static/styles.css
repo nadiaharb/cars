@@ -52,15 +52,9 @@ header {
     font-weight: bold;
   }
   
-  header a:hover {
-    background-color: #ddd;
-    color: black;
-  }
   
-  header a.active {
-    
-    color: white;
-  }
+  
+ 
   
   .header-right {
     float: right;
@@ -117,6 +111,7 @@ header {
   }
   
   .filter_header{
+    text-align: center;
     border-radius: 10px 10px 0px 0px;
     padding: 5px;
     background-color: #2A3942;
@@ -125,7 +120,7 @@ header {
   h3{
     color: #FFFFFF;
     font-family: 'Roboto', sans-serif;
-    margin-left: 1rem;
+  
   }
   
   .iconM{
@@ -189,6 +184,9 @@ header {
   }
 
  
+  input:focus {
+    outline: none;
+  }
   
   select[multiple] {
     padding-right: 0;
@@ -201,12 +199,12 @@ header {
      * a partial option
      */
     height: 9rem;
-  
+     
     option {
       white-space: normal;
   
     
-      outline-color: var(--select-focus);
+     
     }
   
     /* 
@@ -248,7 +246,7 @@ header {
 /*FILTER BTN*/
 .filter_btn{
     left: 23%;
-    margin-top:1.3rem;
+    margin-top:3rem;
     position: relative;
     padding: 15px 50px;
     border-radius: 100vw;
@@ -310,10 +308,7 @@ header {
   
   
   
-  input:focus {
-    outline: none;
-  }
-  
+ 
   
   
   /*car imges*/
@@ -344,11 +339,124 @@ main {
     text-decoration:none;
     font-size: 1.2rem;
     color: black;
+    transition: transform 0.3s ease;
     
    
+}
+.car:hover {
+  transform: scale(1.1); /* Scale the image up to 120% of its original size on hover */
 }
 
 .btns{
     color: #fff;
     background-color: transparent;
+}
+
+#find{
+  padding-left: 10px;
+}
+#find::placeholder{ 
+    color: #999; /* Placeholder text color */
+    padding-left: 10px; /* Add left padding to the placeholder text */
+}
+
+/*home btns*/
+
+.mainbtns {
+  word-spacing: 0.5rem;
+  padding-top:2rem;
+  font-size: 18px;
+  color: #e1e1e1;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  position: relative;
+  border: none;
+  background: none;
+  text-transform: uppercase;
+  transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition-duration: 400ms;
+  transition-property: color;
+}
+
+.mainbtns:focus,
+.mainbtns:hover {
+  color: #fff;
+}
+
+.mainbtns:focus:after,
+.mainbtns:hover:after {
+  width: 100%;
+  left: 0%;
+}
+
+.mainbtns:after {
+  content: "";
+  pointer-events: none;
+  bottom: -2px;
+  left: 50%;
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background-color: #fff;
+  transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition-duration: 400ms;
+  transition-property: width, left;
+}
+
+/*last viewed*/
+.car_last_viewed{
+  text-align: center;
+  padding-bottom:2rem;
+}
+.car_last_viewed a{
+  text-decoration: none;
+  color:#fff;
+ 
+}
+.car_img_sm{
+  width:10rem;
+  height: 5rem;
+  border-radius: 7%;
+}
+
+
+/*single car page*/
+
+.car_container{
+  display:flex;
+  justify-content: space-around;
+  
+}
+.car_img_md{
+  width:20rem;
+  border-radius: 7%;
+}
+.btns_car_page{
+  display: flex;
+  justify-content: space-evenly;
+  align-items: baseline;
+}
+.btnscar{
+  color:#1E2B32;
+}
+.btnscar:focus,
+.btnscar:hover {
+  color: #1E2B32;
+}
+
+
+
+.btnscar:after {
+  content: "";
+  pointer-events: none;
+  bottom: -2px;
+  left: 50%;
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background-color: #1E2B32;
+  transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition-duration: 400ms;
+  transition-property: width, left;
 }

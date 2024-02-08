@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="stylesheet" type="text/css" href="/static/styles.css">
     <title>{{ block "title" . }}{{ end }}</title>
  
@@ -11,8 +13,9 @@
     <header class="header">
         <a href="/" class="logo">CARS</a>
         <div class="header-right">
-          <a href="/filter" class="active" > <button class="btns"  >Back to results</button></a>
-    <a href="/compare"> <button  class="btns" >Compare Page</button></a>
+          <a href="/filter" class="active" > <button class="mainbtns"  >Back to Results</button></a>
+    <a href="/compare"> <button  class="mainbtns" >Compare</button></a>
+    <a href="/wishlist"> <button  class="mainbtns" >Wishlist</button></a>
         </div>
         
        
@@ -36,4 +39,22 @@
     <div class="footer">&copy;<span id="year">2024</span><span> Cars project for Kood/Johvi. All rights reserved.</span></div>
 </footer>
 </body>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var main = document.querySelector('main');
+    // Get the header and footer elements
+    var header = document.querySelector('header');
+    var footer = document.querySelector('footer');
+
+    // Calculate the height of the header and footer
+    var headerHeight = header.offsetHeight;
+    var footerHeight = footer.offsetHeight;
+    var viewportHeight = window.innerHeight;
+    var mainHeight=viewportHeight-headerHeight-footerHeight-20
+// Log the viewport height to the console
+console.log('Main Height: ' + mainHeight + 'px');
+main.style.minHeight = mainHeight + 'px';
+
+});
+</script>
 </html>

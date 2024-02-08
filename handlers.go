@@ -16,19 +16,27 @@ func carHandler(w http.ResponseWriter, r *http.Request, car Data) {
 		action := r.Form.Get("action")
 		idNum, _ := strconv.Atoi(id)
 		lastcar = idNum
-		
+
 		if action == "Compare" {
 			// Handle the event when the button is clicked with the ID
 
 			//add to list
 			CompareCarsList(w, r, idNum)
 		} else if action == "Remove" {
-			RemoveFromCompList(idNum)
+			RemoveFromList(idNum)
+		} else if action == "AddWish" {
+			AddToWishList(w, r, idNum)
+		} else if action == "RemoveWish" {
+			RemoveFromWishList(idNum)
 		}
+
 	}
 	//check if car in compare List so correct button (Compare or Remove ) can be displayed
 	if checkList(compareList, car.Model.ID) {
 		car.InList = true
+	}
+	if checkList(wishList, car.Model.ID) {
+		car.InWish = true
 	}
 	// Parse the HTML template
 	tmpl, err := template.ParseFiles("templates/base.html", "templates/car.html")
@@ -59,7 +67,7 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 	var fcars []Model
 
 	if r.FormValue("submit") == "filter" || r.FormValue("submit") == "find" {
-	
+
 		// Get selected categories
 		var cats []string = r.Form["categories"]
 		for i := 0; i < len(cats); i++ {
@@ -176,7 +184,7 @@ func comparePageHandler(w http.ResponseWriter, r *http.Request, cars []Data) {
 				}
 			}
 			//remove car Id from list
-			RemoveFromCompList(idNum)
+			RemoveFromList(idNum)
 
 		} else if action == "Clear" {
 			//clear list and cars[]
@@ -198,6 +206,50 @@ func comparePageHandler(w http.ResponseWriter, r *http.Request, cars []Data) {
 	err = tmpl.Execute(w, cars)
 	if err != nil {
 		http.Error(w, "HTTP status: Internal Server Error\n\n\nOh no, the server has crashed!\n\nHang on while we fix the problem and try again in a little while", http.StatusInternalServerError)
+		fmt.Println("Error executing template:", err)
+		return
+	}
+}
+
+//handle wish page
+
+func wishPageHandler(w http.ResponseWriter, r *http.Request, cars []Data) {
+	if r.Method == http.MethodPost {
+		// Get the ID value from the form
+		id := r.FormValue("id")
+		action := r.Form.Get("action")
+
+		if action == "RemoveWish" {
+			idNum, _ := strconv.Atoi(id)
+			//remove car from cars []
+			for i, car := range cars {
+				if idNum == car.Model.ID {
+					cars = append(cars[:i], cars[i+1:]...)
+				}
+			}
+			//remove car Id from list
+			RemoveFromWishList(idNum)
+
+		} else if action == "Clear" {
+			//clear list and cars[]
+			wishList = []int{}
+			cars = []Data{}
+
+		}
+	}
+
+	// Parse the HTML template
+	tmpl, err := template.ParseFiles("templates/base.html", "templates/wishlist.html")
+	if err != nil {
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		fmt.Println("Error parsing template:", err)
+		return
+	}
+
+	// Execute the template with the provided data slice
+	err = tmpl.Execute(w, cars)
+	if err != nil {
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 		fmt.Println("Error executing template:", err)
 		return
 	}

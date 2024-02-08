@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"net/http"
 )
 
@@ -13,12 +14,13 @@ func CompareCarsList(w http.ResponseWriter, r *http.Request, id int) {
 	} else if len(compareList) > 1 {
 		compareList[1] = id
 	}
+	fmt.Println(compareList)
 	http.Redirect(w, r, "/compare", http.StatusSeeOther)
 
 }
 
 // get car info
-func getCompareCar(id int) Data {
+func getListCar(id int) Data {
 
 	model, manufacturer, category := getCarData(id)
 	car := Data{
@@ -31,8 +33,8 @@ func getCompareCar(id int) Data {
 }
 
 // check if car in compareList to display correct button
-func checkList(compareList []int, id int) bool {
-	for _, carId := range compareList {
+func checkList(list []int, id int) bool {
+	for _, carId := range list {
 		if carId == id {
 			return true
 		}
@@ -40,11 +42,26 @@ func checkList(compareList []int, id int) bool {
 	return false
 }
 
-func RemoveFromCompList(carId int) {
+func RemoveFromList(carId int) {
 	for i, id := range compareList {
 		if carId == id {
 			compareList = append(compareList[:i], compareList[i+1:]...)
 			break
 		}
 	}
+
+}
+func RemoveFromWishList(carId int) {
+	for i, id := range wishList {
+		if carId == id {
+			wishList = append(wishList[:i], wishList[i+1:]...)
+			break
+		}
+	}
+
+}
+func AddToWishList(w http.ResponseWriter, r *http.Request, id int) {
+	wishList = append(wishList, id)
+	http.Redirect(w, r, "/wishlist", http.StatusSeeOther)
+
 }
