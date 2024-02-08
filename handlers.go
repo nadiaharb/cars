@@ -32,7 +32,7 @@ func carHandler(w http.ResponseWriter, r *http.Request, car Data) {
 	// Parse the HTML template
 	tmpl, err := template.ParseFiles("templates/base.html", "templates/car.html")
 	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		http.Error(w, "HTTP status: Internal Server Error\n\n\nOh no, the server has crashed!\n\nHang on while we fix the problem and try again in a little while", http.StatusInternalServerError)
 		fmt.Println("Error parsing template:", err)
 		return
 	}
@@ -40,7 +40,7 @@ func carHandler(w http.ResponseWriter, r *http.Request, car Data) {
 	// Execute the template with the provided data slice
 	err = tmpl.Execute(w, car)
 	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		http.Error(w, "HTTP status: Internal Server Error\n\n\nOh no, the server has crashed!\n\nHang on while we fix the problem and try again in a little while", http.StatusInternalServerError)
 		fmt.Println("Error executing template:", err)
 		return
 	}
@@ -72,7 +72,7 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 		} else {
 			hpfrom, err = strconv.Atoi(formhpfrom)
 			if err != nil {
-				http.Error(w, "Invalid HP from value", http.StatusBadRequest)
+				http.Error(w, "\n\n\nInvalid 'HP from' value! \n\nValue must be a number", http.StatusBadRequest)
 				return
 			}
 		}
@@ -81,7 +81,7 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 		} else {
 			hpto, err = strconv.Atoi(formhpto)
 			if err != nil {
-				http.Error(w, "Invalid HP to value", http.StatusBadRequest)
+				http.Error(w, "\n\n\nInvalid 'HP to' value! \n\nValue must be a number", http.StatusBadRequest)
 				return
 			}
 		}
@@ -92,7 +92,7 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 		}
 
 		if strings.Contains(find, " ") {
-			http.Error(w, "Search box needs to have one keyword", http.StatusBadRequest)
+			http.Error(w, "\n\n\nInvalid keyword!\n\nSearch box needs to have one keyword or be left empty", http.StatusBadRequest)
 			return
 		}
 
@@ -107,7 +107,7 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("templates/base.html", "templates/index.html")
 
 	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		http.Error(w, "HTTP status: Internal Server Error\n\n\nOh no, the server has crashed!\n\nHang on while we fix the problem and try again in a little while", http.StatusInternalServerError)
 		fmt.Println("Error parsing template:", err)
 		return
 	}
@@ -115,7 +115,7 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 	// Execute the template with the provided data slice
 	err = tmpl.Execute(w, fcars)
 	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		http.Error(w, "HTTP status: Internal Server Error\n\n\nOh no, the server has crashed!\n\nHang on while we fix the problem and try again in a little while", http.StatusInternalServerError)
 		fmt.Println("Error executing template:", err)
 		return
 	}
@@ -132,7 +132,7 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 	// Parse the HTML template
 	tmpl, err := template.ParseFiles("templates/base.html", "templates/index.html")
 	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		http.Error(w, "HTTP status: Internal Server Error\n\n\nOh no, the server has crashed!\n\nHang on while we fix the problem and try again in a little while", http.StatusInternalServerError)
 		fmt.Println("Error parsing template:", err)
 		return
 	}
@@ -140,8 +140,7 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 	// Execute the template with the provided data slice
 	err = tmpl.Execute(w, cars)
 	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
-		fmt.Println("Error executing template:", err)
+		http.Error(w, "HTTP status: Internal Server Error\n\n\nOh no, the server has crashed!\n\nHang on while we fix the problem and try again in a little while", http.StatusInternalServerError)
 		return
 	}
 
@@ -177,7 +176,7 @@ func comparePageHandler(w http.ResponseWriter, r *http.Request, cars []Data) {
 	// Parse the HTML template
 	tmpl, err := template.ParseFiles("templates/base.html", "templates/compare.html")
 	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		http.Error(w, "HTTP status: Internal Server Error\n\n\nOh no, the server has crashed!\n\nHang on while we fix the problem and try again in a little while", http.StatusInternalServerError)
 		fmt.Println("Error parsing template:", err)
 		return
 	}
@@ -185,7 +184,7 @@ func comparePageHandler(w http.ResponseWriter, r *http.Request, cars []Data) {
 	// Execute the template with the provided data slice
 	err = tmpl.Execute(w, cars)
 	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		http.Error(w, "HTTP status: Internal Server Error\n\n\nOh no, the server has crashed!\n\nHang on while we fix the problem and try again in a little while", http.StatusInternalServerError)
 		fmt.Println("Error executing template:", err)
 		return
 	}
