@@ -8,9 +8,6 @@ import (
 	"os"
 	"strconv"
 	"strings"
-	// "strings"
-	// "unicode"
-	// "html"
 )
 
 // Structs
@@ -50,17 +47,6 @@ type Data struct {
 // Total number of cars
 var listlength int
 
-// Terminal switch
-var terminal bool = false
-
-// Filter
-// User selected categories
-var filcats = []int{1, 2, 3, 4}
-
-// User selected horsepower range
-var filhpfrom int = 300
-var filhpto int = 0
-
 // list of cars to be compared
 var compareList []int
 
@@ -69,14 +55,17 @@ var modelsApi = "http://localhost:3000/api/models/"
 var catsApi = "http://localhost:3000/api/categories/"
 var manuactsApi = "http://localhost:3000/api/manufacturers/"
 
+// Terminal switch
+var terminal bool = false
+
 func main() {
 
 	// Get total number of cars
 	listlength = getListLength()
 
-	//home page
+	// Home page
 	http.HandleFunc("/", indexHandler)
-	//filters
+	// Filters
 	http.HandleFunc("/filter", filterHandler)
 	// Handle requests to the car/id  endpoint
 	http.HandleFunc("/car/", func(w http.ResponseWriter, r *http.Request) {
@@ -97,11 +86,9 @@ func main() {
 		for _, carId := range compareList {
 			cars = append(cars, getCompareCar(carId))
 		}
-
 		comparePageHandler(w, r, cars)
 	})
 	Server()
-
 }
 
 // Errorchecker
@@ -114,7 +101,7 @@ func Error(err error) {
 	}
 }
 
-// Extract the ID from the URL
+// Extract ID from URL
 func GetId(urlPath string) string {
 
 	parts := strings.Split(urlPath, "/")
