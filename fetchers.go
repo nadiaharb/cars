@@ -56,29 +56,3 @@ func getCarData(id int) (Model, Manufacturer, Category) {
 
 	return model, manufacturer, category
 }
-
-// All different appearing categories
-func getListCategories() []int {
-	cmod := make(chan Model)
-	var categories []int // Categories by id
-	for i := 1; i < listlength+1; i++ {
-		go getModelInfo(i, cmod)
-		model := <-cmod
-		if !slices.Contains(categories, model.CategoryID) {
-			categories = append(categories, model.CategoryID)
-		}
-	}
-
-	if terminal {
-		// List all categories appearing in cars list with name
-		ccat := make(chan Category)
-		for i := 0; i < len(categories); i++ {
-			go getCategoryInfo(categories[i], ccat)
-			category := <-ccat
-			fmt.Print("Category ID: ", categories[i], " name: ", category.Name, "\n")
-		}
-		fmt.Println()
-	}
-
-	return categories
-}
