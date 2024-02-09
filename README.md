@@ -31,7 +31,7 @@ To run the API you need to execute the following command:
 
 ### 2. Run Cars server
 
-Open your terminal and navigate to **cars** folder
+Open another terminal and navigate to **cars** folder
 
 To run the server you need to execute the following command:
 
@@ -52,13 +52,13 @@ Homepage consists of
 
 2. Filter area
 -  Category 
-  Selecting one or many categories shows cars only from those categories
+  - Selecting one or many categories shows cars only from those categories
   - Hold the Ctrl (windows) or Command (Mac) button to select multiple options
   - Note that currently the API database only holds cars from 3 categories, SUV, Sedan and Truck 
 - Horsepower range
-  Filter by horsepower range
+  - Filter by horsepower range
 - Model specification
-  Add a keyword for filtering
+  - Add a keyword for filtering
   - Only one keyword can be applied
   
 - Click **Filter** button or press Enter to see results
@@ -67,7 +67,7 @@ Homepage consists of
 - Shows last viewed car
 
 4. Results area
-- Initially displays all cars, after selecting filters only the matching cars
+- Initially displays all cars, after selecting filters only the resulting cars
 
 5. Footer
 
