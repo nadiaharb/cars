@@ -52,14 +52,14 @@ Homepage consists of
 
 2. Filter area
 -  Category 
-  - Selecting one or many categories shows cars only from those categories
-  - Hold the Ctrl (windows) or Command (Mac) button to select multiple options
-  - Note that currently the API database only holds cars from 3 categories, SUV, Sedan and Truck 
+    - Selecting one or many categories shows cars only from those categories
+        - Hold the Ctrl (windows) or Command (Mac) button to select multiple options
+        - Note that currently the API database only holds cars from 3 categories, SUV, Sedan and Truck 
 - Horsepower range
-  - Filter by horsepower range
+    - Filter by horsepower range
 - Model specification
-  - Add a keyword for filtering
-  - Only one keyword can be applied
+    - Add a keyword for filtering
+        - Only one keyword can be applied
   
 - Click **Filter** button or press Enter to see results
 
