@@ -3,22 +3,20 @@
 
 {{define "nav"}}
 <div class="body_container">
+	 <!--NAV-->
 <nav>
+	 <!--Filters container-->
 	<div class="filter_container">
 		<div class="card">
 		  <div class="filter_header">
 			<h3>Filters </h3>
 		  </div>
 		  <div class="filter_body">
+			 <!--Categories-->
 			<form method="post" action="/filter">
-	           <!--NEW-->
-
-
-
-<label for="cars">Category:</label>     <!--<label for="multi-select">Category:</label>-->
+<label for="cars">Category:</label>    
 <div class="select select--multiple">
 	<select name="categories" id="categories" title="Hold down the Ctrl (windows) or Command (Mac) button to select multiple options" multiple>
-		<!--<select id="multi-select" multiple>-->
 	<option value="1">SUV</option>
 	<option value="2">Sedan</option>
 	<option value="3">Coupe</option>
@@ -34,58 +32,20 @@
 </div>
 			 <!--end-->  
 			
-			
+			<!--HP Filter-->
 				<label for="hpfrom" style="margin-top: 1rem;">Horsepower range:</label><br>
 				<label for="hpfrom"  >From:</label>
 				<input type="text" id="hpfrom" name="hpfrom" placeholder="Min. hp" style="margin-top: 1rem;  height: 1.5rem;padding-left: 10px;"><br>
 				<label for="hpto" style="padding-right: 1rem;">To:  </label>
 				<input type="text" id="hpto" name="hpto" placeholder="Max. hp" style="margin-top: 1rem;  height: 1.5rem;padding-left: 10px;"><br>
 			<br>
-			
+           <!--Search-->
 			<div class="search-container">
-					<input type="text" id="find" placeholder="Model specifications" name="find" style="margin-top: 1rem;  height: 1.8rem; width: 100%;"><br>
+					<input type="text" id="find" placeholder="Model specification" name="find" style="margin-top: 1rem;  height: 1.8rem; width: 100%;"><br>
 					<button id="filter" value="filter" type="submit" name="submit" title="Apply selected filters" class="filter_btn">
 						
 						<span class="button-text">Filter</span>
-  <div class="fill-container"></div>
-					  </button>
-					  
-				</div>
-				</form>
-		  </div>
-		</div>
-	  </div>
- <div class="filter_container last">
-		<div class="card">
-		  <div class="filter_header">
-			<h3>Recently Viewed</h3>
-		  </div>
-		  <div class="filter_body">
-			   <!--
 
-				 {{ range . }}
-
-		<div class="car_last_viewed">	<a href="/car/{{.ID}}">   
-				<img src="{{ .Image }}" alt="Car" class="car_img" />
-				<strong>{{ .Name }}</strong>
-		</a>
-	</div>
-            
-			{{ end }}
-			   -->
-			   <!--delete later-->
-			  
-			   
-	<div class="car_last_viewed">	<a href="/car/1">   
-		<img src="api/images/audi_a4.jpg" alt="Car" class="car_img_sm" /><br>
-		<strong>Audi a4</strong>
-</a>
-</div>
-
-	<!--delete later-->
-		  </div>
-		</div>
-	  </div>
 </nav>
 
 
@@ -93,16 +53,18 @@
 {{end}}
 {{ define "content" }}
 
-
+<!--display message if search result is empty-->
 {{ if eq (len .) 0 }}
+
 <p class="msg">It looks like there are no cars matching your parameters.
 	 Feel free to visit our homepage. We hope you'll find what you're looking for.
 	  Happy browsing! <img src="static/img/smile_742751.png" alt="Smile" class="smile_img" /></p>
 {{else}}
 
-  
+  <!--CARS-->
           
                  <div class="cars_container" >
+
     {{ range . }}
         
            
@@ -114,7 +76,7 @@
 				<strong>{{ .Name }}</strong>
 		</a>
 	</div>
-            <!-- Add more fields as needed -->
+
         
     {{ end }}
 	</div>

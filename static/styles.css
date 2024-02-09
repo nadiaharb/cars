@@ -1,8 +1,6 @@
 :root {
 	/* Base font size */
-    font-size: 18px;
-
-	
+    font-size: 18px;	
 }
 *{
     padding: 0;
@@ -12,7 +10,6 @@ html{
     box-sizing: border-box;
 }
 
-
 body {
     
     background-color:#fff;	
@@ -20,8 +17,7 @@ body {
     font-weight: 400;
     line-height: 1.6;
     min-height: 100vh;
-    
-
+  
 }
 
 
@@ -63,10 +59,7 @@ header {
      
       text-shadow: 1px 3px 0 #969696, 1px 13px 5px #aba8a8;
   }
-  
-  
-  
- 
+
   
   .header-right {
     float: right;
@@ -202,41 +195,14 @@ header {
   
   select[multiple] {
     padding-right: 0;
-    
-    /*
-     * Safari will not reveal an option
-     * unless the select height has room to 
-     * show all of it
-     * Firefox and Chrome allow showing 
-     * a partial option
-     */
     height: 9rem;
      
     option {
       white-space: normal;
-  
-    
+
      
     }
-  
-    /* 
-     * Experimental - styling of selected options
-     * in the multiselect
-     * Not supported crossbrowser
-     
-    //   &:not(:disabled) option {
-    //     border-radius: 12px;
-    //     transition: 120ms all ease-in;
-  
-    //     &:checked {
-    //       background: linear-gradient(hsl(242, 61%, 76%), hsl(242, 61%, 71%));
-    //       padding-left: 0.5em;
-    //       color: black !important;
-    //     }
-    //   }
-    
-  }
-  */
+ 
   
   
   label {
@@ -511,9 +477,7 @@ i {
 /*remove all btn*/
 
 
-.clear_btn{
- 
-}
+
 .clear_btn {
   width: 150px;
   height: 50px;
@@ -603,7 +567,7 @@ table {
   justify-content: center;
 }
 
-/* Define alternate row colors */
+
 .table tr:nth-child(odd) {
   background-color: #f2f2f2; /* Light color */
 }

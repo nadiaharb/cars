@@ -5,7 +5,7 @@
 {{ define "content" }}
 
 
-  
+ <!--display msg if wl is empty--> 
 {{ if eq (len .) 0 }}
 <p class="msg">Your Wishlist is Empty
 
@@ -13,34 +13,25 @@
    clicking the 'Wishlist' button on any product page. 
     Happy browsing! <img src="static/img/smile_742751.png" alt="Smile" class="smile_img" /></p>
 {{else}}
+
 <div class="wish_title" > 
    <h3>Wishlist</h3>
    <form method="post">
-   <!-- <button type="submit" name="action" value="Clear">Clear List</button>-->
+
      <button class="clear_btn noselect" type="submit" name="action" value="Clear"><span class="text" >Delete all</span><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M24 20.188l-8.315-8.209 8.2-8.282-3.697-3.697-8.212 8.318-8.31-8.203-3.666 3.666 8.321 8.24-8.206 8.313 3.666 3.666 8.237-8.318 8.285 8.203z"></path></svg></span></button>
      </form>
-   </div>
-  
-          
+   </div>          
                  <div class="body_container" >
 
-
-                   
-                     
                     <div class="cars_container cars_wish" >      
     {{ range . }}
         
-           
-            
-           
-            
 		<div class="car car_wish">	
            <div class="wish_name"> <a href="/car/{{.Model.ID}}">   
 				<img src="{{ .Model.Image }}" alt="Car" class="car_img" />
 				<strong>{{ .Model.Name }}</strong>
 		    </a>
         </div>
-              <!-- Add more fields as needed -->
               <div class="btns_wish_page">
                 <form method="post">
            
@@ -54,7 +45,7 @@
 	    </div>
           
        {{ end }}
-            <!-- Add more fields as needed -->
+
       
         </div>
        

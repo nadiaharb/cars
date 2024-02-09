@@ -5,20 +5,16 @@
 {{ define "content" }}
 
 
-  
+ <!--Display msg if compare list is empty-->  
 {{ if eq (len .) 0 }}
 <p class="msg">
    It looks like your compare list is currently empty. Feel free to browse our selection and add items you would like to compare by 
    clicking the 'Compare' button on any product page. 
     Happy browsing! <img src="static/img/smile_742751.png" alt="Smile" class="smile_img" /></p>
 {{else}}
-
-          
-                 <div class="table_body" >
-
-
-                   
-                     
+             
+                 <!--TABLE -->
+                 <div class="table_body" >                     
                     <div class="table" >      
                         <table>
                             <tr>

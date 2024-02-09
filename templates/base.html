@@ -10,16 +10,14 @@
  
 </head>
 <body>
+    <!--HEADER-->
     <header class="header">
-    
-            
+ 
             <a href="/" class="logo" id="title">
                 <img src="/static/img/electric-car.png" alt="Icon" class="white-icon">CARS
             
             </a> 
-           
-        
-       
+ 
         <div class="header-right">
           <a href="/filter" class="active" > <button class="mainbtns"  >Back to Results</button></a>
     <a href="/compare"> <button  class="mainbtns" >Compare</button></a>
@@ -29,8 +27,8 @@
        
     </header>
     {{ block "nav" . }}
-
-
+     
+ <!--NAV-->
     
      {{ end }} 
     
@@ -42,12 +40,13 @@
    
     {{ end }}
 </main>
-
+ <!--FOOTER-->
 <footer>
     <div class="footer">&copy;<span id="year">2024</span><span> Cars project for Kood/Johvi. All rights reserved.</span></div>
 </footer>
 </body>
 <script>
+    /////get main div height///////
     document.addEventListener("DOMContentLoaded", function() {
         var main = document.querySelector('main');
     // Get the header and footer elements
@@ -59,8 +58,8 @@
     var footerHeight = footer.offsetHeight;
     var viewportHeight = window.innerHeight;
     var mainHeight=viewportHeight-headerHeight-footerHeight
-// Log the viewport height to the console
-console.log('Main Height: ' + mainHeight + 'px');
+
+
 main.style.minHeight = mainHeight + 'px';
 
 });

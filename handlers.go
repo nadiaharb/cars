@@ -58,10 +58,10 @@ func carHandler(w http.ResponseWriter, r *http.Request, car Data) {
 
 // Template handler filter
 func filterHandler(w http.ResponseWriter, r *http.Request) {
-	
+
 	var cati []int
 	var find string
-	var hpto int 
+	var hpto int
 	var hpfrom int
 	var fcars []Model
 
@@ -150,6 +150,7 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		log.Fatal(err)
 	}
+
 	// Parse the HTML template
 	tmpl, err := template.ParseFiles("templates/base.html", "templates/index.html")
 	if err != nil {
@@ -161,6 +162,7 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 	// Execute the template with the provided data slice
 	err = tmpl.Execute(w, cars)
 	if err != nil {
+		fmt.Println(err)
 		http.Error(w, "HTTP status: Internal Server Error\n\n\nOh no, the server has crashed!\n\nHang on while we fix the problem and try again in a little while", http.StatusInternalServerError)
 		return
 	}

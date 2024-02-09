@@ -2,32 +2,34 @@
 {{ define "title" }}Car Page{{ end }}
 
 {{ define "content" }}
-
+       <!--Car container-->
     <div class="car_container">
         <div>
         <img src="{{ .Model.Image }}" alt="Car" class="car_img_md" />
+         <!--Remove/Add to compare and wishlist btns-->
         <div class="btns_car_page">
         <form method="post">
             {{if .InList}}
-        <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
+        <input type="hidden" name="id" value="{{.Model.ID}}"> 
                     <button type="submit" name="action" value="Remove" class="mainbtns btnscar"><i class="fa fa-trash" aria-hidden="true" ></i>Remove</button>
          {{else}}
-         <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
+         <input type="hidden" name="id" value="{{.Model.ID}}"> 
          <button type="submit" name="action" value="Compare" class="mainbtns btnscar">Compare</button>
          {{end}}
     </form>
     <form method="post" >
         {{if .InWish}}
      
-    <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
+    <input type="hidden" name="id" value="{{.Model.ID}}"> 
                 <button type="submit" name="action" value="RemoveWish" class="mainbtns btnscar"><i class="far fa-heart" aria-hidden></i></i>Wishlist</button>
      {{else}}
-     <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
+     <input type="hidden" name="id" value="{{.Model.ID}}"> 
      <button type="submit" name="action" value="AddWish" class="mainbtns btnscar"><i class="fa fa-heart"></i>Wishlist</button>
      {{end}}
 </form>
 </div>
         </div>
+         <!--Car Specifications container-->
         <div class="filter_container">
             <div class="card">
               <div class="filter_header">
