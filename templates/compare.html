@@ -1,38 +1,130 @@
-{{ define "title" }}Home Page{{ end }}
+
+{{ define "title" }}Compare{{ end }}
+
 
 {{ define "content" }}
 
-<h1>Car Models</h1>
-<ul>
-    {{ range . }}
-    <ul>
-        <img src="{{ .Model.Image }}" alt="Car" class="carImg" />
+
+  
+{{ if eq (len .) 0 }}
+<p class="msg">
+   It looks like your compare list is currently empty. Feel free to browse our selection and add items you would like to compare by 
+   clicking the 'Compare' button on any product page. 
+    Happy browsing! <img src="static/img/smile_742751.png" alt="Smile" class="smile_img" /></p>
+{{else}}
+
+          
+                 <div class="table_body" >
+
+
+                   
+                     
+                    <div class="table" >      
+                        <table>
+                            <tr>
+                                <th></th>
+                                {{ range . }}
+                                    <td><img src="{{ .Model.Image }}" alt="Car" class="car_img_sm" /></td>
+                                {{ end }}
+                            </tr>
+                            <tr>
+                                <th>Name</th>
+                                {{ range . }}
+                                    <td><a href="/car/{{.Model.ID}}">{{ .Model.Name }}</a></td>
+                                {{ end }}
+                            </tr>
+                            <tr>
+                                <th>Category</th>
+                                {{ range . }}
+                                    <td>{{ .Category.Name }}</td>
+                                {{ end }}
+                            </tr>
+                            <tr>
+                                <th>Year</th>
+                                {{ range . }}
+                                    <td>{{ .Model.Year }}</td>
+                                {{ end }}
+                            </tr>
+                            <tr>
+                                <th>Drivetrain</th>
+                                {{ range . }}
+                                    <td>{{ .Model.Specifications.Drivetrain }}</td>
+                                {{ end }}
+                            </tr>
+                            <tr>
+                                <th>Transmission</th>
+                                {{ range . }}
+                                    <td>{{ .Model.Specifications.Transmission }}</td>
+                                {{ end }}
+                            </tr>
+                            <tr>
+                                <th>Engine</th>
+                                {{ range . }}
+                                    <td>{{ .Model.Specifications.Engine }}</td>
+                                {{ end }}
+                            </tr>
+                            <tr>
+                                <th>Horsepower</th>
+                                {{ range . }}
+                                    <td>{{ .Model.Specifications.Horsepower }}</td>
+                                {{ end }}
+                            </tr>
+                            <tr>
+                                <th>Manufacturer</th>
+                                {{ range . }}
+                                    <td>{{ .Manufacturer.Manufacturer }}</td>
+                                {{ end }}
+                            </tr>
+                            <tr>
+                                <th>Manufacturer Country</th>
+                                {{ range . }}
+                                    <td>{{ .Manufacturer.Country }}</td>
+                                {{ end }}
+                            </tr>
+                            <tr>
+                                <th>Manufacturer Founded</th>
+                                {{ range . }}
+                                    <td>{{ .Manufacturer.Founded }}</td>
+                                {{ end }}
+                            </tr>
+                            <tr>
+                                <th style="text-align: center;">
+                                    <form method="post" class="clear_btn_tb">
+                                        <!-- <button type="submit" name="action" value="Clear">Clear List</button>-->
+                                          <button class="clear_btn noselect" type="submit" name="action" value="Clear" style="margin-left: 1.3rem;"><span class="text" >Delete all</span><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M24 20.188l-8.315-8.209 8.2-8.282-3.697-3.697-8.212 8.318-8.31-8.203-3.666 3.666 8.321 8.24-8.206 8.313 3.666 3.666 8.237-8.318 8.285 8.203z"></path></svg></span></button>
+                                          </form>
+                                </th>
+                                {{ range . }}
+                                    <td style="text-align: center;">
+                                        <form method="post">
+                                            <input type="hidden" name="id" value="{{.Model.ID}}">
+                                            <button type="submit" name="action" value="Remove" class="mainbtns btnscar" style="padding-top: 0.5rem;"><i class="fa fa-trash" aria-hidden="true"></i> Remove</button>
+                                        </form>
+                                    </td>
+                                {{ end }}
+                            </tr>
+                        </table>
+                        
+                        
+                        
+            <!-- Add more fields as needed -->
       
-            <li>
-                <a href="/car/{{.Model.ID}}">  <strong>Name:</strong> {{ .Model.Name }}<br></a>
-                <strong>Manufacturer:</strong> {{ .Manufacturer.Manufacturer }}<br>
-                <strong>Manufacturer Country:</strong> {{ .Manufacturer.Country }}<br>
-                <strong>Manufacturer Founded:</strong> {{ .Manufacturer.Founded }}<br>
-                <strong>Category:</strong> {{ .Category.Name }}<br>
-                <strong>Year:</strong> {{ .Model.Year }}<br>
-                <strong>Specification:</strong><br>
-                <strong>Engine:</strong> {{ .Model.Specifications.Engine }}<br>
-                <strong>Horsepower:</strong> {{ .Model.Specifications.Horsepower }}<br>
-                <strong>Transmission:</strong> {{ .Model.Specifications.Transmission }}<br>
-                <strong>Drivetrain:</strong> {{ .Model.Specifications.Drivetrain }}<br>
-                <!-- Add more fields as needed -->
-            </li>
-      
-    </ul>
-    <form method="post">
+        </div>
        
-    <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
-                <button type="submit" name="action" value="Remove">Remove</button>
-              
-                <button type="submit" name="action" value="Clear">Clear List</button>
-    
-</form>
-    {{ end }}
+  {{end}}
+
+	</div>
    
-</ul>
+    
+   
+</div>
+
 {{end}}
+
+
+
+
+
+
+
+
