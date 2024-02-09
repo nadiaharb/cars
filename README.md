@@ -64,10 +64,10 @@ Homepage consists of
 - Click **Filter** button or press Enter to see results
 
 3. Last viewed
-- Shows last viewed car
+    - Shows last viewed car
 
 4. Results area
-- Initially displays all cars, after selecting filters only the resulting cars
+    - Initially displays all cars, after selecting filters only the resulting cars
 
 5. Footer
 
