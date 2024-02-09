@@ -61,7 +61,7 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 	
 	var cati []int
 	var find string
-	var hpto int
+	var hpto int 
 	var hpfrom int
 	var fcars []Model
 
