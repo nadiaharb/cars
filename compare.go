@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"net/http"
 )
 
@@ -14,7 +13,7 @@ func CompareCarsList(w http.ResponseWriter, r *http.Request, id int) {
 	} else if len(compareList) > 1 {
 		compareList[1] = id
 	}
-	fmt.Println(compareList)
+
 	http.Redirect(w, r, "/compare", http.StatusSeeOther)
 
 }
