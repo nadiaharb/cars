@@ -10,7 +10,7 @@
         <form method="post">
             {{if .InList}}
         <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
-                    <button type="submit" name="action" value="Remove" class="mainbtns btnscar">Remove</button>
+                    <button type="submit" name="action" value="Remove" class="mainbtns btnscar"><i class="fa fa-trash" aria-hidden="true" ></i>Remove</button>
          {{else}}
          <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
          <button type="submit" name="action" value="Compare" class="mainbtns btnscar">Compare</button>
@@ -20,15 +20,20 @@
         {{if .InWish}}
      
     <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
-                <button type="submit" name="action" value="RemoveWish" class="mainbtns btnscar"><i class="far fa-heart" aria-hidden style="font-size:24px; padding-right: 0.5rem;"></i></i>Whishlist</button>
+                <button type="submit" name="action" value="RemoveWish" class="mainbtns btnscar"><i class="far fa-heart" aria-hidden></i></i>Wishlist</button>
      {{else}}
      <input type="hidden" name="id" value="{{.Model.ID}}"> <!-- Example ID value -->
-     <button type="submit" name="action" value="AddWish" class="mainbtns btnscar"><i class="fa fa-heart" style="font-size:24px; padding-right: 0.5rem;"></i>Wishlist</button>
+     <button type="submit" name="action" value="AddWish" class="mainbtns btnscar"><i class="fa fa-heart"></i>Wishlist</button>
      {{end}}
 </form>
 </div>
         </div>
-            <div>
+        <div class="filter_container">
+            <div class="card">
+              <div class="filter_header">
+                <h3>{{.Model.Name}}</h3>
+              </div>
+              <div class="filter_body">
                 <strong>Manufacturer:</strong> {{ .Manufacturer.Manufacturer }}<br>
                 <strong>Manufacturer Country:</strong> {{ .Manufacturer.Country }}<br>
                 <strong>Manufacturer Founded:</strong> {{ .Manufacturer.Founded }}<br>
@@ -40,6 +45,8 @@
                 <strong>Transmission:</strong> {{ .Model.Specifications.Transmission }}<br>
                 <strong>Drivetrain:</strong> {{ .Model.Specifications.Drivetrain }}<br>
                 <!-- Add more fields as needed -->
+            </div>
+            </div>
             </div>
       
         </div>

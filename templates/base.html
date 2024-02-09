@@ -11,7 +11,15 @@
 </head>
 <body>
     <header class="header">
-        <a href="/" class="logo">CARS</a>
+    
+            
+            <a href="/" class="logo" id="title">
+                <img src="static/img/electric-car.png" alt="Icon" class="white-icon">CARS
+            
+            </a> 
+           
+        
+       
         <div class="header-right">
           <a href="/filter" class="active" > <button class="mainbtns"  >Back to Results</button></a>
     <a href="/compare"> <button  class="mainbtns" >Compare</button></a>
@@ -22,7 +30,7 @@
     </header>
     {{ block "nav" . }}
 
-    <br>
+
     
      {{ end }} 
     
@@ -50,7 +58,7 @@
     var headerHeight = header.offsetHeight;
     var footerHeight = footer.offsetHeight;
     var viewportHeight = window.innerHeight;
-    var mainHeight=viewportHeight-headerHeight-footerHeight-20
+    var mainHeight=viewportHeight-headerHeight-footerHeight
 // Log the viewport height to the console
 console.log('Main Height: ' + mainHeight + 'px');
 main.style.minHeight = mainHeight + 'px';

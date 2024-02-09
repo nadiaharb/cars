@@ -44,12 +44,24 @@ header {
     line-height: 25px;
     border-radius: 4px;
   }
-  .logo{
-    color:#fff;
-  }
+ .white-icon{
+  width: 5rem;
+ padding-right: 1rem;
+    filter: brightness(0) invert(1);
+
+
+ }
+ header a{
+  display: flex;
+  align-items: center;
+ }
   header a.logo {
-    font-size: 25px;
+    font-size: 5rem;
     font-weight: bold;
+ 
+      color: #fff;
+     
+      text-shadow: 1px 3px 0 #969696, 1px 13px 5px #aba8a8;
   }
   
   
@@ -425,11 +437,12 @@ main {
 
 .car_container{
   display:flex;
+  align-items: center;
   justify-content: space-around;
   
 }
 .car_img_md{
-  width:20rem;
+  width:40rem;
   border-radius: 7%;
 }
 .btns_car_page{
@@ -459,4 +472,142 @@ main {
   transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
   transition-duration: 400ms;
   transition-property: width, left;
+}
+
+
+/*icons*/
+i {
+ font-size:24px; 
+ padding-right: 0.5rem;
+}
+/*wishlist*/
+.cars_wish{
+  justify-content: flex-start;
+  
+}
+.smile_img{
+  width:2rem;
+}
+.wish_name a{
+  display: flex;
+  flex-direction: column;
+}
+
+.wish_title {
+  display: flex;
+  justify-content: space-between; /* Distribute items along the main axis with space between */
+  align-items: center; /* Align items vertically */
+  padding: 2rem;
+}
+
+.wish_title h3 {
+ 
+  color:#2A3942
+}
+.msg{
+  padding: 5rem;
+}
+
+/*remove all btn*/
+
+
+.clear_btn{
+ 
+}
+.clear_btn {
+  width: 150px;
+  height: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  background: red;
+  border: none;
+  border-radius: 5px;
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+  background: #e62222;
+ }
+ 
+ .clear_btn, .clear_btn span {
+  transition: 200ms;
+ }
+ 
+ .clear_btn .text {
+  transform: translateX(35px);
+  color: white;
+  font-weight: bold;
+ }
+ 
+ .clear_btn .icon {
+  position: absolute;
+  border-left: 1px solid #c41b1b;
+  transform: translateX(110px);
+  height: 40px;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ }
+ 
+ .clear_btn svg {
+  width: 15px;
+  fill: #eee;
+ }
+ 
+ .clear_btn:hover {
+  background: #ff3636;
+ }
+ 
+ .clear_btn:hover .text {
+  color: transparent;
+ }
+ 
+ .clear_btn:hover .icon {
+  width: 150px;
+  border-left: none;
+  transform: translateX(0);
+ }
+ 
+ .clear_btn:focus {
+  outline: none;
+ }
+ 
+ .clear_btn:active .icon svg {
+  transform: scale(0.8);
+ }
+
+
+/*table*/
+.table_body {
+  display: flex;
+  justify-content: center;
+  padding: 20px; /* Adjust the padding value as needed */
+}
+table {
+  min-width: 80vw;
+}
+.table {
+  border-collapse: collapse;
+  max-width: 100%; /* Set a maximum width for the table */
+ 
+  width: auto; /* Allow the table to expand to its content */
+  
+}
+
+.table th, .table td {
+  border: 1px solid #dddddd;
+  padding: 8px;
+  text-align: left;
+}
+.clear_btn_tb{
+  display: flex;
+  justify-content: center;
+}
+
+/* Define alternate row colors */
+.table tr:nth-child(odd) {
+  background-color: #f2f2f2; /* Light color */
+}
+
+.table tr:nth-child(even) {
+  background-color: #ffffff; /* White color */
 }
