@@ -57,7 +57,7 @@ Homepage consists of
 2. Filter area
 -  Category 
     - Selecting one or many categories shows cars only from those categories
-        - Hold the Ctrl (windows) or Command (Mac) button to select multiple options
+        - Hold the Ctrl (Windows) or Command (Mac) button to select multiple options
         - Note that currently the API database only holds cars from 3 categories, SUV, Sedan and Truck 
 - Horsepower range
     - Filter by horsepower range
