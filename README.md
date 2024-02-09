@@ -15,7 +15,7 @@ This is a simple cars API backed with NodeJS and Express. The app runs on localh
 - Install <a target="blank" href="http://nodejs.org">NodeJS</a>
 - Install <a target="blank" href="https://www.npmjs.com/package/npm">NPM</a> package manager
 - Install required packages: 
-```bash 
+``` 
 make build
 ```
 
@@ -25,7 +25,9 @@ Open your terminal and navigate to **cars/api** folder
 
 To run the API you need to execute the following command:
 
- ```make run```
+ ```
+ make run
+ ```
 
 
 
@@ -35,7 +37,9 @@ Open another terminal and navigate to **cars** folder
 
 To run the server you need to execute the following command:
 
- ```go run main.go```
+ ```
+ go run main.go
+ ```
 
 
 ### 3. Open web interface
