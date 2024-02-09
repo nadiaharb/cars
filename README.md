@@ -12,8 +12,8 @@ This is a simple cars API backed with NodeJS and Express. The app runs on localh
 
 #### Installation of required packages
 
-- Install [NodeJS](http://nodejs.org)
-- Install [NPM](https://www.npmjs.com/package/npm) package manager
+- Install <a target="blank" href="http://nodejs.org">NodeJS</a>
+- Install <a target="blank" href="https://www.npmjs.com/package/npm">NPM</a> package manager
 - Install required packages: 
 ```bash 
 make build
