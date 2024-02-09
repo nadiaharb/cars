@@ -57,13 +57,12 @@ func carHandler(w http.ResponseWriter, r *http.Request, car Data) {
 }
 
 // Template handler filter
-var hpfrom int
-var hpto int
-var cati []int
-var find string
-
 func filterHandler(w http.ResponseWriter, r *http.Request) {
-
+	
+	var cati []int
+	var find string
+	var hpto int
+	var hpfrom int
 	var fcars []Model
 
 	if r.FormValue("submit") == "filter" || r.FormValue("submit") == "find" {
