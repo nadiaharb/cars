@@ -15,7 +15,6 @@ func carHandler(w http.ResponseWriter, r *http.Request, car Data) {
 		id := r.FormValue("id")
 		action := r.Form.Get("action")
 		idNum, _ := strconv.Atoi(id)
-		lastcar = idNum
 
 		if action == "Compare" {
 			// Handle the event when the button is clicked with the ID

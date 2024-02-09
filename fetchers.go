@@ -27,6 +27,10 @@ func getListAll() []Model {
 
 // Complete data for 1 car
 func getCarData(id int) (Model, Manufacturer, Category) {
+	
+	//Lastcar
+	lastcar = id
+
 	// Channels
 	cmod := make(chan Model)
 	cman := make(chan Manufacturer)
