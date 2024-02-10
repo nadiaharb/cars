@@ -9,6 +9,13 @@ import (
 	"strings"
 )
 
+type IndexData struct {
+	Cars []Model
+	Last []Model
+}
+
+var lastcar int
+
 func carHandler(w http.ResponseWriter, r *http.Request, car Data) {
 	if r.Method == http.MethodPost {
 		// Get the ID value from the form
@@ -122,7 +129,10 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 	if terminal {
 		fmt.Println("Filtered cars: ", fcars)
 	}
-
+	data := IndexData{
+		Cars: fcars,
+		Last: getLastCar(),
+	}
 	// Template
 	tmpl, err := template.ParseFiles("templates/base.html", "templates/index.html")
 
@@ -133,7 +143,7 @@ func filterHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Execute the template with the provided data slice
-	err = tmpl.Execute(w, fcars)
+	err = tmpl.Execute(w, data)
 	if err != nil {
 		http.Error(w, "HTTP status: Internal Server Error\n\n\nOh no, the server has crashed!\n\nHang on while we fix the problem and try again in a little while", http.StatusInternalServerError)
 		fmt.Println("Error executing template:", err)
@@ -150,6 +160,10 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 		log.Fatal(err)
 	}
 
+	data := IndexData{
+		Cars: cars,
+		Last: getLastCar(),
+	}
 	// Parse the HTML template
 	tmpl, err := template.ParseFiles("templates/base.html", "templates/index.html")
 	if err != nil {
@@ -159,7 +173,7 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Execute the template with the provided data slice
-	err = tmpl.Execute(w, cars)
+	err = tmpl.Execute(w, data)
 	if err != nil {
 		fmt.Println(err)
 		http.Error(w, "HTTP status: Internal Server Error\n\n\nOh no, the server has crashed!\n\nHang on while we fix the problem and try again in a little while", http.StatusInternalServerError)
