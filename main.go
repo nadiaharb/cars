@@ -55,7 +55,7 @@ var compareList []int
 var wishList []int
 
 // History
-var lastcar int
+
 var lastcategories []int
 var lasthpmin int
 var lasthpmax int
@@ -133,4 +133,14 @@ func GetId(urlPath string) string {
 	}
 	id := parts[2]
 	return id
+}
+func getLastCar() []Model {
+	var lastViewedSlice []Model
+	if lastcar == 0 {
+		lastViewedSlice = []Model{}
+	} else {
+		lastViewedCar, _, _ := getCarData(lastcar)
+		lastViewedSlice = append(lastViewedSlice, lastViewedCar)
+	}
+	return lastViewedSlice
 }
