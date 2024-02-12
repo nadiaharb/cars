@@ -33,17 +33,37 @@
   <span class="focus"></span>
 </div>
 			 <!--end-->  
+				
+				
+<script language="javascript">
+function numInput(input) {
+  var invalidChars = /[^0-9]/gi
+  if(invalidChars.test(input.value)) {
+            input.value = input.value.replace(invalidChars,"");
+      }
+}
+</script>
+				
+<script language="javascript">
+function searchInput(input) {
+  var invalidChar = /[" "]/gi
+  if(invalidChar.test(input.value)) {
+            input.value = input.value.replace(invalidChar,"");
+      }
+}
+</script>
 			
-			
+				
 				<label for="hpfrom" style="margin-top: 1rem;">Horsepower range:</label><br>
 				<label for="hpfrom"  >From:</label>
-				<input type="text" id="hpfrom" name="hpfrom" placeholder="Min. hp" style="margin-top: 1rem;  height: 1.5rem;padding-left: 10px;"><br>
+				<input type="text" id="hpfrom" name="hpfrom" onkeyup="numInput(hpfrom)" placeholder="Min. hp" style="margin-top: 1rem;  height: 1.5rem;padding-left: 10px;"><br>
+				
 				<label for="hpto" style="padding-right: 1rem;">To:  </label>
-				<input type="text" id="hpto" name="hpto" placeholder="Max. hp" style="margin-top: 1rem;  height: 1.5rem;padding-left: 10px;"><br>
+				<input type="text" id="hpto" name="hpto" onkeyup="numInput(hpto)" placeholder="Max. hp" style="margin-top: 1rem;  height: 1.5rem;padding-left: 10px;"><br>
 			<br>
 			
 			<div class="search-container">
-					<input type="text" id="find" placeholder="Model specifications" name="find" style="margin-top: 1rem;  height: 1.8rem; width: 100%;"><br>
+					<input type="text" id="find" onkeyup="searchInput(find)" placeholder="Model specifications" name="find" style="margin-top: 1rem;  height: 1.8rem; width: 100%;"><br>
 					<button id="filter" value="filter" type="submit" name="submit" title="Apply selected filters" class="filter_btn">
 						
 						<span class="button-text">Filter</span>
@@ -81,8 +101,6 @@
 	  </div>
 </nav>
 
-
-
 {{end}}
 {{ define "content" }}
 
@@ -93,15 +111,9 @@
 	  Happy browsing! <img src="static/img/smile_742751.png" alt="Smile" class="smile_img" /></p>
 {{else}}
 
-  
-          
                  <div class="cars_container" >
     {{ range .Cars }}
-        
-           
-            
-           
-            
+ 
 		<div class="car">	<a href="/car/{{.ID}}">   
 				<img src="{{ .Image }}" alt="Car" class="car_img" />
 				<strong>{{ .Name }}</strong>
