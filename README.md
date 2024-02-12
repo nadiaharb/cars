@@ -38,7 +38,7 @@ Open another terminal and navigate to **cars** folder
 To run the server you need to execute the following command:
 
  ```
- go run main.go
+ go run .
  ```
 
 
